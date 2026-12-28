@@ -1,0 +1,34 @@
+FATAL EXCEPTION count:
+0
+SIGSEGV/SIGABRT count:
+0
+ANR count:
+0
+Erro na camera count:
+5
+Residual camera warnings/errors (unique):
+    143 E jsqz_hal: [!!ERR!!] setJsqzConfig -> you need to create the device first!
+    143 E jsqz_hal: [!!ERR!!] setImageInfo -> you need to create the device first!
+    143 E jsqz_hal: [!!ERR!!] setBuf -> you need to create the device first!
+    143 E jsqz_hal: [!!ERR!!] execute -> you need to create the device first!
+     45 W ExynosCameraParameters: [CAM(1)][Front_0]-(m_getReprocessing3aaIspOtf[5965]):Processed bayer must using 3AA-ISP M2M. but, Current mode(1)
+     30 E ExynosCameraBufferManager: [CAM(1)][CAPTURE_CB_STALL_STREAM_BUF]-(m_getTotalPlaneCount[1094]):Invalid values. planeCount 0 batchSize 1
+     30 E ExynosCameraBufferManager: [CAM(1)][CAPTURE_CB_STALL_CLONE_STREAM_BUF]-(m_getTotalPlaneCount[1094]):Invalid values. planeCount 0 batchSize 1
+     30 E AccessibilityManagerService: com.sec.android.app.camera.Cameraprocess ID:5759
+     29 E CameraDeviceClient: notifyError: pid=24664, skipClientNotification=false
+     11 E CameraDeviceClient: notifyError: pid=26245, skipClientNotification=false
+     10 W ExynosCameraNode: [CAM(1)][PIPE_VRA]-(setFormat[750]):name(PIPE_VRA) fd 29, bytesperline(0) < width(640), height(480)
+     10 W ExynosCameraNode: [CAM(1)][MCSC_DS]-(setFormat[750]):name(MCSC_DS) fd 26, bytesperline(0) < width(640), height(480)
+     10 W ExynosCameraNode: [CAM(1)][FLITE]-(setFormat[750]):name(FLITE) fd 16, bytesperline(0) < width(32), height(64)
+      9 E CameraDeviceClient: notifyError: pid=26609, skipClientNotification=false
+      7 W ExynosCamera: WARN(run[77]):[TID 24941] Already running.
+      7 W ExynosCameraPipeVRA: [CAM(1)][PIPE_VRA]-(m_putBuffer[148]):wait timeout
+      7 W ExynosCamera: [CAM(1)][Front_0]-(m_previewStreamVRAPipeThreadFunc[5112]):wait timeout
+      7 D ExynosCameraNode: [CAM(1)][PIPE_VRA]-(dumpState[1055]):m_crop type[0], X : Y[0 : 0], W : H[0 : 0]
+      6 W NodeFactory: creating dummyNode which is instance of com.samsung.android.camera.core2.node.singleInFocus.samsung.SingleInFocusDummyNode
+      6 W NodeFactory: creating dummyNode which is instance of com.samsung.android.camera.core2.node.faceRestoration.FaceRestoDummyNode
+      6 W NodeFactory: creating dummyNode which is instance of com.samsung.android.camera.core2.node.contentsDetector.ContDetectorDummyNode
+      5 W SessionConfigUtils: createSurfaceFromGbp: Camera 1 with consumer usage flag: 2304: Forcing asynchronous mode forstream
+      5 W SessionConfigUtils: createSurfaceFromGbp: Camera 1: Overriding format 0x4 to IMPLEMENTATION_DEFINED
+      5 W NodeFactory: creating dummyNode which is instance of com.samsung.android.camera.core2.node.uwSuperResolution.UwSRDummyNode
+      5 W NodeFactory: creating dummyNode which is instance of com.samsung.android.camera.core2.node.udc.samsung.SecUdcDummyNode

@@ -1,0 +1,31 @@
+@startuml camera-capture-sequence
+title Sequência de Captura Validada — Câmera Frontal (ID 1, S5K3J1)
+
+actor Usuario
+participant "AssistantActionActivity\n(com.sec.android.app.camera)" as App
+participant "CamDeviceImpl" as CDI
+participant "CameraService" as CS
+participant "provider@4.0-service\n(PID 23566 estável)" as HAL
+participant "Kernel (S5K3J1)" as KRN
+participant "Armazenamento\n(/sdcard/DCIM/Camera)" as FS
+
+Usuario -> App : Inicia captura frontal (ID 1)
+App -> CDI : configureSession / repeating preview
+CDI -> CS : createCaptureSession
+CS -> HAL : stream preview
+HAL -> KRN : captura frames 10880000/108F0000
+KRN --> HAL : buffers OK
+HAL --> App : preview ativo
+
+Usuario -> App : Aciona obturador (foto)
+App -> CDI : capture STILL_IMAGE
+CDI -> CS : submitCaptureRequest
+CS -> HAL : processamento captura (core2)
+HAL -> KRN : exposição + readout
+KRN --> HAL : imagem Bayer -> YUV/JPEG
+HAL --> App : callback JPEG pronto
+App -> FS : grava 20261224_041920.jpg\n(1.269.225 B, 2944x2208, 3.30 mm, f/1.9)
+FS --> App : OK (jpg_count 98 -> 99)
+App -> App : mantém provider_pid=23566 sem tombstone novo (64)
+
+@enduml

@@ -1,0 +1,88 @@
+@startuml camera-class-diagram
+title Diagrama de Classes Relevantes — APK (DEX) e HAL (libexynoscamera3.so)
+
+package "com.sec.android.app.camera" {
+  class Camera {
+  }
+  class AssistantActionActivity {
+  }
+  class CameraErrorEventHandler {
+    ~ CameraErrorEventHandler(Camera)
+    + onError(int) : void
+    ~ resetFlag() : void
+  }
+  class ShootingModeMap {
+    - BACK_CAMERA_ID_LIST_MAP : HashMap
+    - {static} initializeBackCameraIdListMap() : void
+  }
+  class CameraId {
+    + {static} getDeviceId(int) : int
+    + {static} getDeviceId(CamDevice) : int
+  }
+}
+
+package "com.samsung.android.camera" {
+  class DeviceFeature {
+  }
+  class "DeviceFeature$1" as DeviceFeature1 {
+    .. mapeamento de tags ..
+    BACK_NORMAL_CAMERA_ID -> CAMID_WIDE (0)
+    BACK_WIDE_CAMERA_ID -> 50
+  }
+  class CamDeviceImpl {
+  }
+}
+
+package "android (libexynoscamera3.so — ELF32 ARM)" {
+  class ExynosCamera {
+    + ~ExynosCamera()
+    - m_deinit() : status_t
+    - m_deinitFrameFactory() : status_t
+  }
+  class ExynosCameraFrameFactoryBase {
+    + destroy() : status_t
+  }
+  class ExynosCameraFrameFactoryPreview {
+    + ~ExynosCameraFrameFactoryPreview()
+  }
+  class ExynosCameraFrameFactoryPreviewDual {
+    + ~ExynosCameraFrameFactoryPreviewDual()
+  }
+  class ExynosCameraMCPipe {
+    - field_0x25a0 : sp<Thread>
+    - field_0x25a4 : sp<Thread>
+    + destroy() : status_t
+    + isThreadRunning() : bool
+    + getThreadState(int**) : status_t
+    + getThreadInterval(unsigned long long**) : status_t
+    + getThreadRenew(int**) : status_t
+  }
+  class ExynosCameraPipe {
+    - field_0x1bc : sp<Thread>
+    + isThreadRunning() : bool
+  }
+}
+
+Camera *-- CameraErrorEventHandler
+Camera ..> ShootingModeMap : seleciona modo
+ShootingModeMap ..> CameraId : resolve 20 / 101
+CameraId ..> DeviceFeature1 : lê IntegerTag
+DeviceFeature1 --+ DeviceFeature
+Camera ..> CamDeviceImpl : abre sessão
+AssistantActionActivity ..> CamDeviceImpl : USE_FRONT_CAMERA=true -> ID 1
+
+ExynosCamera --> ExynosCameraFrameFactoryBase : m_deinitFrameFactory()
+ExynosCameraFrameFactoryBase <|-- ExynosCameraFrameFactoryPreview
+ExynosCameraFrameFactoryBase <|-- ExynosCameraFrameFactoryPreviewDual
+ExynosCameraFrameFactoryBase --> ExynosCameraMCPipe : destroy()
+ExynosCameraMCPipe ..> ExynosCameraPipe : padrão similar sem null-check
+
+note right of ExynosCameraMCPipe::isThreadRunning
+  vaddr 0xd4b34 (file off 0xd3b34, size 32)
+  Crash em +10 (0xd4b3f):
+  *(this + 0x25a0) == NULL ->
+  Thread::isRunning() -> pthread_mutex_lock(0xc)
+  *(this + 0x25a4) também carece de null-check.
+end note
+
+@enduml

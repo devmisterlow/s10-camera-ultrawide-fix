@@ -1,0 +1,1078 @@
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+Build fingerprint: 'samsung/beyond1ltexx/beyond1:12/SP1A.210812.016/G973FXXUGHVJ5:user/release-keys'
+Revision: '26'
+ABI: 'arm'
+Processor: '6'
+Timestamp: 2026-12-23 06:38:41.933514940-0300
+Process uptime: 0s
+Cmdline: /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service
+pid: 5800, tid: 5878, name: HwBinder:5800_2  >>> /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service <<<
+uid: 1047
+signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0xc
+Cause: null pointer dereference
+    r0  0000000c  r1  e7878b35  r2  470603ce  r3  0000005b
+    r4  00000000  r5  0000000c  r6  e782de80  r7  e3522d68
+    r8  e29b96d8  r9  e351d268  r10 e781e508  r11 e784d5a6
+    ip  e97f67cc  sp  e37baa10  lr  e97f053f  pc  e868954e
+
+backtrace:
+      #00 pc 0008154e  /apex/com.android.runtime/lib/bionic/libc.so (pthread_mutex_lock+6) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #01 pc 0000d53b  /apex/com.android.vndk.v31/lib/libutils.so (android::Thread::isRunning() const+10) (BuildId: 2e879a286399f21136730f00294c4f6a)
+      #02 pc 000d4b3f  /vendor/lib/libexynoscamera3.so (android::ExynosCameraMCPipe::isThreadRunning()+10) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #03 pc 000d298f  /vendor/lib/libexynoscamera3.so (android::ExynosCameraMCPipe::destroy()+66) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #04 pc 000c0ff7  /vendor/lib/libexynoscamera3.so (android::ExynosCameraFrameFactoryBase::destroy()+70) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #05 pc 00128273  /vendor/lib/libexynoscamera3.so (android::ExynosCameraFrameFactoryPreview::~ExynosCameraFrameFactoryPreview()+46) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #06 pc 001282b7  /vendor/lib/libexynoscamera3.so (android::ExynosCameraFrameFactoryPreview::~ExynosCameraFrameFactoryPreview()+2) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #07 pc 001177fd  /vendor/lib/libexynoscamera3.so (android::ExynosCamera::m_deinitFrameFactory()+308) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #08 pc 00117357  /vendor/lib/libexynoscamera3.so (android::ExynosCamera::m_deinit()+290) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #09 pc 00116d9d  /vendor/lib/libexynoscamera3.so (android::ExynosCamera::~ExynosCamera()+20) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #10 pc 00117677  /vendor/lib/libexynoscamera3.so (android::ExynosCamera::~ExynosCamera()+2) (BuildId: 9cec088e352b40a6829f11ed2d402d89)
+      #11 pc 00005461  /vendor/lib/hw/camera.exynos9820.so (android::HAL3_camera_device_close(hw_device_t*)+512) (BuildId: 6c90a8613e2373eea1d4b2adf962b124)
+      #12 pc 000b1369  /vendor/lib/unihal_main@2.1.so (unihal::CameraDevice::CloseCamera(hw_device_t*)+48) (BuildId: 3eede47bf9992991a513870ec0e5432f)
+      #13 pc 000b1e8f  /vendor/lib/unihal_main@2.1.so (unihal::MultiCameraManager::CloseCamera(hw_device_t*)+102) (BuildId: 3eede47bf9992991a513870ec0e5432f)
+      #14 pc 0009f2e9  /vendor/lib/unihal_main@2.1.so (unihal::CameraHalManager::CloseCamera(hw_device_t*)+280) (BuildId: 3eede47bf9992991a513870ec0e5432f)
+      #15 pc 00097c1b  /vendor/lib/unihal_main@2.1.so (unihal::uni_close_camera_hardware(hw_device_t*)+58) (BuildId: 3eede47bf9992991a513870ec0e5432f)
+      #16 pc 00019cdd  /vendor/lib/camera.device@3.2-impl.so (android::hardware::camera::device::V3_2::implementation::CameraDeviceSession::close()+136) (BuildId: 87773f4ebbeec86d924c1c09d6dfa21a)
+      #17 pc 000240e3  /vendor/lib/vendor.samsung.hardware.camera.device@5.0-impl.so (android::hardware::camera::device::V3_2::implementation::CameraDeviceSession::TrampolineSessionInterface_3_2::close()+4) (BuildId: 780f82466ebaa18a2182736df510efec)
+      #18 pc 0001c555  /vendor/lib/android.hardware.camera.device@3.2.so (android::hardware::camera::device::V3_2::BnHwCameraDeviceSession::_hidl_close(android::hidl::base::V1_0::BnHwBase*, android::hardware::Parcel const&, android::hardware::Parcel*, std::__1::function<void (android::hardware::Parcel&)>)+92) (BuildId: fe29e8c1059fc6b61ca1343eb991e7d3)
+      #19 pc 0002bfed  /vendor/lib/vendor.samsung.hardware.camera.device@5.0.so (vendor::samsung::hardware::camera::device::V5_0::BnHwSehCameraDeviceSession::onTransact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+868) (BuildId: ac0d0118db9d8b0b5e1e9d3cf5c932cb)
+      #20 pc 0004cba7  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::BHwBinder::transact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+90) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #21 pc 0004bb9d  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+968) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #22 pc 0004b735  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+56) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #23 pc 0004b6f5  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::PoolThread::threadLoop()+12) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #24 pc 0000d317  /apex/com.android.vndk.v31/lib/libutils.so (android::Thread::_threadLoop(void*)+166) (BuildId: 2e879a286399f21136730f00294c4f6a)
+      #25 pc 0000ce57  /apex/com.android.vndk.v31/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+254) (BuildId: 2e879a286399f21136730f00294c4f6a)
+      #26 pc 00080ad7  /apex/com.android.runtime/lib/bionic/libc.so (__pthread_start(void*)+40) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #27 pc 00039a95  /apex/com.android.runtime/lib/bionic/libc.so (__start_thread+30) (BuildId: b764ffbd25edffd197813357100d2d70)
+
+memory near r1 (/vendor/lib/libexynoscamera3.so):
+    e7878b10 44794a07 f0cd447a f241e834 542c703c  .JyDzD..4.A.<p,T
+    e7878b20 b0042000 bf00bdb0 fffb2ef9 fffd21cd  . ...........!..
+    e7878b30 fff945bc f242b5b0 460455a0 f0cd5940  .E....B..U.F@Y..
+    e7878b40 b108e888 bdb02001 68401960 40b0e8bd  ..... ..`.@h...@
+    e7878b50 bf90f0cc 50bbf500 20006008 f2414770  .......P.`. pGA.
+    e7878b60 44107258 20006008 f2414770 44107264  Xr.D.`. pGA.dr.D
+    e7878b70 20006008 f2414770 58427164 50423201  .`. pGA.dqBX.2BP
+    e7878b80 47702000 7164f241 50422200 47702000  . pGA.dq."BP. pG
+    e7878b90 b084b510 490c6843 f2404604 f104409a  ....Ch.I.F@..@..
+    e7878ba0 90020208 44792003 2100e9cd 4a084907  ..... yD...!.I.J
+    e7878bb0 447a4479 efe4f0cc 703af241 54212101  yDzD....A.:p.!!T
+    e7878bc0 b0042000 bf00bd10 fffc261d fffd212f  . .......&../!..
+    e7878bd0 fff9451e 5250f64a 47705081 11e0f643  .E..J.PR.PpGC...
+    e7878be0 b1715841 52b0f242 44022300 cb04f852  AXq.B..R.#.DR...
+    e7878bf0 f1bc1c58 bf080f00 46034618 d1f53901  X........F.F.9..
+    e7878c00 20004770 d4d44770 b086b570 4605460c  pG. pG..p....F.F
+
+memory near r6 (/vendor/lib/libexynoscamera3.so):
+    e782de60 673a295d 73447465 66754274 28726566  ]):getDstBuffer(
+    e782de70 65706970 25204449 66202964 006c6961  pipeID %d) fail.
+    e782de80 4d41435b 29642528 73255b5d 25282d5d  [CAM(%d)][%s]-(%
+    e782de90 64255b73 503a295d 28657069 20296425  s[%d]):Pipe(%d) 
+    e782dea0 74736564 65796f72 65730064 66754274  destroyed.setBuf
+    e782deb0 53726566 6c707075 54726569 7069506f  ferSupplierToPip
+    e782dec0 435b0065 25284d41 5b5d2964 2d5d7325  e.[CAM(%d)][%s]-
+    e782ded0 5b732528 295d6425 6e5f6d3a 50747865  (%s[%d]):m_nextP
+    e782dee0 73252850 643e2d29 72747365 2928796f  P(%s)->destroy()
+    e782def0 69616620 5f6d006c 50746567 65706f72   fail.m_getPrope
+    e782df00 00505072 4d41435b 29642528 73255b5d  rPP.[CAM(%d)][%s
+    e782df10 25282d5d 64255b73 6d3a295d 646f6e5f  ]-(%s[%d]):m_nod
+    e782df20 4d495b65 5f454741 5f534f50 5d545344  e[IMAGE_POS_DST]
+    e782df30 72633e2d 65746165 6e5f6d28 20656d61  ->create(m_name 
+    e782df40 7325203a 756f202c 74757074 65646f4e  : %s, outputNode
+    e782df50 3a206446 29642520 69616620 435b006c  Fd : %d) fail.[C
+
+memory near r7 ([anon:scudo:primary]):
+    e3522d40 00000000 00000000 00000000 00000000  ................
+    e3522d50 00000000 00000000 00000000 00000000  ................
+    e3522d60 00000000 00000000 00000000 ffffffff  ................
+    e3522d70 00000000 00000000 00000000 00000000  ................
+    e3522d80 00000001 00000000 00000000 00000000  ................
+    e3522d90 00000000 00000000 00000000 00000000  ................
+    e3522da0 00000000 00000000 00000000 00000000  ................
+    e3522db0 00000000 00000000 00000000 00000000  ................
+    e3522dc0 00000000 00000000 00000000 00000000  ................
+    e3522dd0 00000000 00000000 00000000 00000000  ................
+    e3522de0 00000000 00000000 00000000 00000000  ................
+    e3522df0 00000000 00000000 00000000 00000000  ................
+    e3522e00 00000000 00000000 00000000 00000000  ................
+    e3522e10 00000000 00000000 00000000 00000000  ................
+    e3522e20 00000000 00000000 00000000 00000000  ................
+    e3522e30 00000000 00000000 00000000 00000000  ................
+
+memory near r8 ([anon:scudo:secondary]):
+    e29b96b0 e29b8000 000df000 00000000 00000000  ................
+    e29b96c0 00004100 9d020000 00000000 00000000  .A..............
+    e29b96d0 e794b1a4 00000000 6b636142 0000305f  ........Back_0..
+    e29b96e0 00000000 00000000 00000000 00000000  ................
+    e29b96f0 00000000 00000000 00000000 00000000  ................
+    e29b9700 00000000 00000000 00000000 00000000  ................
+    e29b9710 00000000 00000000 00000000 00000000  ................
+    e29b9720 00000000 00000000 00000000 00000000  ................
+    e29b9730 00000000 00000000 00000000 00000000  ................
+    e29b9740 00000000 00000000 00000000 00000000  ................
+    e29b9750 00000000 00000000 00000000 00000000  ................
+    e29b9760 00000000 00000000 00000000 00000000  ................
+    e29b9770 00000000 00000000 00000000 00000000  ................
+    e29b9780 00000000 00000000 00000000 00000000  ................
+    e29b9790 00000000 00000000 00000000 00000000  ................
+    e29b97a0 00000000 00000000 00000000 00000000  ................
+
+memory near r9 ([anon:scudo:primary]):
+    e351d240 00000000 00000000 00000000 00000000  ................
+    e351d250 00000000 00000000 00000000 00000000  ................
+    e351d260 00000000 00000000 e29d5700 00000000  .........W......
+    e351d270 ffffffff 00000000 00000001 ffffffff  ................
+    e351d280 ffffffff ffffffff ffffffff ffffffff  ................
+    e351d290 ffffffff ffffffff ffffffff ffffffff  ................
+    e351d2a0 ffffffff ffffffff ffffffff ffffffff  ................
+    e351d2b0 ffffffff ffffffff ffffffff ffffffff  ................
+    e351d2c0 ffffffff ffffffff ffffffff ffffffff  ................
+    e351d2d0 ffffffff ffffffff ffffffff ffffffff  ................
+    e351d2e0 ffffffff ffffffff ffffffff ffffffff  ................
+    e351d2f0 ffffffff ffffffff ffffffff ffffffff  ................
+    e351d300 ffffffff 00000000 00000000 00000000  ................
+    e351d310 00000000 00000000 00000000 00000000  ................
+    e351d320 00000000 00000000 00000000 00000000  ................
+    e351d330 00000000 00000000 00000000 00000000  ................
+
+memory near r10 (/vendor/lib/libexynoscamera3.so):
+    e781e4e0 43736920 6c706d6f 28657465 20296425   isComplete(%d) 
+    e781e4f0 6e756f63 64252874 6f4c2029 74536b63  count(%d) LockSt
+    e781e500 28657461 00296425 74736564 00796f72  ate(%d).destroy.
+    e781e510 68635f6d 506b6365 49657069 006f666e  m_checkPipeInfo.
+    e781e520 4d41435b 29642528 73255b5d 25282d5d  [CAM(%d)][%s]-(%
+    e781e530 64255b73 563a295d 6f656469 646f4e20  s[%d]):Video Nod
+    e781e540 6d492065 20656761 666e6f43 72756769  e Image Configur
+    e781e550 6f697461 7369206e 544f4e20 74616d20  ation is NOT mat
+    e781e560 6e696863 73202e67 66202c6f 006c6961  ching. so, fail.
+    e781e570 4d41435b 29642528 73255b5d 25282d5d  [CAM(%d)][%s]-(%
+    e781e580 64255b73 6d3a295d 65706a5f 636e4567  s[%d]):m_jpegEnc
+    e781e590 7465732e 4274754f 29286675 69616620  .setOutBuf() fai
+    e781e5a0 5f6d006c 42747570 65666675 435b0072  l.m_putBuffer.[C
+    e781e5b0 25284d41 5b5d2964 2d5d7325 5b732528  AM(%d)][%s]-(%s[
+    e781e5c0 295d6425 646f6e3a 703e2d65 75427475  %d]):node->putBu
+    e781e5d0 72656666 66202928 006c6961 4d41435b  ffer() fail.[CAM
+
+memory near r11 (/vendor/lib/libexynoscamera3.so):
+    e784d580 73202e64 6a202c6f 20747375 75746572  d. so, just retu
+    e784d590 30206e72 3a646628 202c6425 6e756f63  rn 0(fd:%d, coun
+    e784d5a0 64253a74 78450029 736f6e79 656d6143  t:%d).ExynosCame
+    e784d5b0 72466172 46656d61 6f746361 61427972  raFrameFactoryBa
+    e784d5c0 45006573 25285252 203a2973 61766e69  se.ERR(%s): inva
+    e784d5d0 2064696c 736e6573 4920726f 64252044  lid sensor ID %d
+    e784d5e0 2d732500 645f6d3e 28776172 4f6d756e  .%s->m_draw(numO
+    e784d5f0 63725366 29642528 5f6d202c 65646f6e  fSrc(%d), m_node
+    e784d600 286d754e 29296425 52535b3a 66205d43  Num(%d)):[SRC] f
+    e784d610 006c6961 77617264 5b3a2928 5d435253  ail.draw():[SRC]
+    e784d620 645f6d00 00776172 74736e69 4f746e61  .m_draw.instantO
+    e784d630 6573006e 70695074 00644965 4d41435b  n.setPipeId.[CAM
+    e784d640 29642528 73255b5d 25282d5d 64255b73  (%d)][%s]-(%s[%d
+    e784d650 4a3a295d 48676570 4e204c41 2865646f  ]):JpegHAL Node(
+    e784d660 20296425 6e65706f 5b006465 284d4143  %d) opened.[CAM(
+    e784d670 5d296425 5d73255b 7325282d 5d64255b  %d)][%s]-(%s[%d]
+
+memory near ip (/apex/com.android.vndk.v31/lib/libutils.so):
+    e97f67a0 e864440f e86443f9 e8461da9 e84621c9  .Dd..Cd...F..!F.
+    e97f67b0 e8689359 e8687fe7 e8688019 e868803b  Y.h...h...h.;.h.
+    e97f67c0 e868802d e868804d e8689f31 e8689549  -.h.M.h.1.h.I.h.
+    e97f67d0 e8689965 e8644421 e868805b e86880e5  e.h.!Dd.[.h...h.
+    e97f67e0 e8688cc1 e85bc181 e8648189 e86799e4  ..h...[...d...g.
+    e97f67f0 e85bc155 e865e1c1 e8643805 e94e2695  U.[...e..8d..&N.
+    e97f6800 e942c85b e8642555 e8642eb9 e8642fb1  [.B.U%d...d../d.
+    e97f6810 e864b979 e867a4b4 e8689151 e868a105  y.d...g.Q.h...h.
+    e97f6820 e86891e5 e8689229 e8679154 e864ba81  ..h.).h.T.g...d.
+    e97f6830 e8679134 e86434b5 e863bcc0 e863bcc0  4.g..4d...c...c.
+    e97f6840 e863cfd8 00000000 00000000 00000000  ..c.............
+    e97f6850 00000000 00000000 00000000 00000000  ................
+    e97f6860 00000000 00000000 00000000 00000000  ................
+    e97f6870 00000000 00000000 00000000 00000000  ................
+    e97f6880 00000000 00000000 00000000 00000000  ................
+    e97f6890 00000000 00000000 00000000 00000000  ................
+
+memory near sp ([anon:stack_and_tls:5878]):
+    e37ba9f0 e86b6884 e86382fd e86b6784 e86b6884  .hk...c..gk..hk.
+    e37baa00 e86b4900 e86b6788 e350c010 0000003f  .Ik..gk...P.?...
+    e37baa10 e86b6788 00000000 0000000c e782de80  .gk.............
+    e37baa20 e3522d68 e97f053f e3518030 000025a0  h-R.?...0.Q..%..
+    e37baa30 e3522d68 e7878b43 e3518030 00000005  h-R.C...0.Q.....
+    e37baa40 e3522d68 e7876991 e3518038 e781e508  h-R..i..8.Q.....
+    e37baa50 00000067 e781e508 0ad5813f e3518038  g.......?...8.Q.
+    e37baa60 e781e508 e2a95ec8 00000005 e782de80  .....^..........
+    e37baa70 e29b96d0 e29b96d8 e29b96d0 e781e508  ................
+    e37baa80 e784d5a6 e7864ff9 e29b96d8 e781e508  .....O..........
+    e37baa90 00000098 00000000 000ffff0 e29b96d0  ................
+    e37baaa0 e2a95ff8 0000000a e29b96d0 e35500a4  ._............U.
+    e37baab0 00000004 e35500b0 0000000a e78cc275  ......U.....u...
+    e37baac0 e35500a4 e7866029 0000000a e255f6d0  ..U.)`........U.
+    e37baad0 e3550020 e7831209 e29b96d0 e78cc2bb   .U.............
+    e37baae0 e29b96d0 e78bb7ff e3550b20 e7831209  ........ .U.....
+
+memory near lr (/apex/com.android.vndk.v31/lib/libutils.so):
+    e97f0510 447a4479 ebd4f004 050af06f f0044620  yDzD....o... F..
+    e97f0520 4628ed50 bdf0b001 ffffb254 ffffa852  P.(F....T...R...
+    e97f0530 f100b5b0 4604050c f0044628 2100ed3a  .......F(F..:..!
+    e97f0540 d6054281 46287e64 ed3af004 bdb04620  .B..d~(F..:. F..
+    e97f0550 f004200d d4d4eb86 f100b5b0 4605040c  . .............F
+    e97f0560 f0044620 2100ed26 d6154281 b1207e68   F..&..!.B..h~ .
+    e97f0570 f00468a8 4605ed46 4909e009 20054a09  .h..F..F...I.J. 
+    e97f0580 4479462b f004447a f04feb9c 462035ff  +FyDzD....O..5 F
+    e97f0590 ed16f004 bdb04628 f004200d bf00eb62  ....(F... ..b...
+    e97f05a0 ffffb1e2 ffffadee b084b510 28054911  .............I.(
+    e97f05b0 680c4479 91036821 2100d218 1100e9cd  yD.h!h.....!....
+    e97f05c0 4479490d 0020f851 f0044669 e9ddec42  .IyDQ. .iF..B...
+    e97f05d0 68212000 42999b03 f64cd10a 17c12300  . !h...B..L..#..
+    e97f05e0 339af6c3 0103fbc2 bd10b004 eb38f004  ...3..........8.
+    e97f05f0 eb2ef004 00006108 ffffb53a 4684b510  .....a..:......F
+    e97f0600 ebbc2000 eb710e02 da3c0e03 3ffff1b1  . ....q...<....?
+
+memory near pc (/apex/com.android.runtime/lib/bionic/libc.so):
+    e8689520 46286042 e8bdb003 f8c483f0 1c688000  B`(F..........h.
+    e8689530 e7f6d1ec 0000fe0e 0000ec70 0000fc24  ........p...$...
+    e8689540 0000fc08 0000fcfe b081b5f0 8801b1c0  ................
+    e8689550 b2892200 3f91ebb2 f401d11e 1c4a5100  .".....?.....QJ.
+    e8689560 3fdfe8d0 d10e428b 2f53e8c0 d1f72b00  ...?.B....S/.+..
+    e8689570 44794934 29017809 2000d035 bdf0b001  4IyD.x.)5.. ....
+    e8689580 b0012016 f3bfbdf0 21008f2f b0012200  . ....../..!."..
+    e8689590 40f0e8bd b8c2f000 4f40f5b1 492bd118  ...@......@O..+I
+    e86895a0 ee1d8842 686d5f70 0a134479 6809468c  B...p_mhyD...F.h
+    e86895b0 f85168ac b2d13023 02c1eb03 e8d61d16  .hQ.#0..........
+    e86895c0 b9b55fef 4700e846 d1f82f00 e0132601  ._..F..G./...&..
+    e86895d0 72fff64f d1d84291 4479491b f88ef000  O..r.B...IyD....
+    e86895e0 b0012010 ee1dbdf0 68491f70 80418909  . ......p.Ih..A.
+    e86895f0 f3bfe7c3 26008f2f d1be2e00 4740f025  ..../..&....%.@G
+    e8689600 d10b42bc 1031f813 0102f041 d0052902  .B....1.A....)..
+    e8689610 1f02f832 73fff64f d10f4299 f8dc8840  2...O..s.B..@...
+
+memory map (744 entries):
+    b64bf000-b64c0fff r--         0      2000  /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service (BuildId: 2fd56e77b47f5ad71144f52dcb1912e5) (load bias 0x1000)
+    b64c1000-b64c2fff r-x      1000      2000  /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service (BuildId: 2fd56e77b47f5ad71144f52dcb1912e5) (load bias 0x1000)
+    b64c3000-b64c3fff r--      2000      1000  /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service (BuildId: 2fd56e77b47f5ad71144f52dcb1912e5) (load bias 0x1000)
+    de45d000-de49cfff rw-         0     40000
+    de49d000-de4ccfff r--         0     30000  /dev/__properties__/u:object_r:property_service_version_prop:s0
+    e1955000-e1955fff ---         0      1000
+    e1956000-e196afff rw-         0     15000  [anon:scudo:secondary]
+    e196b000-e196cfff ---         0      2000
+    e196d000-e1981fff rw-         0     15000  [anon:scudo:secondary]
+    e1982000-e1983fff ---         0      2000
+    e1984000-e1998fff rw-         0     15000  [anon:scudo:secondary]
+    e1999000-e199afff ---         0      2000
+    e199b000-e19affff rw-         0     15000  [anon:scudo:secondary]
+    e19b0000-e19b1fff ---         0      2000
+    e19b2000-e19c6fff rw-         0     15000  [anon:scudo:secondary]
+    e19c7000-e19c8fff ---         0      2000
+    e19c9000-e19ddfff rw-         0     15000  [anon:scudo:secondary]
+    e19de000-e19dffff ---         0      2000
+    e19e0000-e19f4fff rw-         0     15000  [anon:scudo:secondary]
+    e19f5000-e19f6fff ---         0      2000
+    e19f7000-e1a0bfff rw-         0     15000  [anon:scudo:secondary]
+    e1a0c000-e1a0dfff ---         0      2000
+    e1a0e000-e1a22fff rw-         0     15000  [anon:scudo:secondary]
+    e1a23000-e1a24fff ---         0      2000
+    e1a25000-e1a39fff rw-         0     15000  [anon:scudo:secondary]
+    e1a3a000-e1a3bfff ---         0      2000
+    e1a3c000-e1a50fff rw-         0     15000  [anon:scudo:secondary]
+    e1a51000-e1a52fff ---         0      2000
+    e1a53000-e1a67fff rw-         0     15000  [anon:scudo:secondary]
+    e1a68000-e1a69fff ---         0      2000
+    e1a6a000-e1a7efff rw-         0     15000  [anon:scudo:secondary]
+    e1a7f000-e1a80fff ---         0      2000
+    e1a81000-e1a95fff rw-         0     15000  [anon:scudo:secondary]
+    e1a96000-e1a97fff ---         0      2000
+    e1a98000-e1aacfff rw-         0     15000  [anon:scudo:secondary]
+    e1aad000-e1aaefff ---         0      2000
+    e1aaf000-e1ac3fff rw-         0     15000  [anon:scudo:secondary]
+    e1ac4000-e1ac5fff ---         0      2000
+    e1ac6000-e1adafff rw-         0     15000  [anon:scudo:secondary]
+    e1adb000-e1adcfff ---         0      2000
+    e1add000-e1af1fff rw-         0     15000  [anon:scudo:secondary]
+    e1af2000-e1af3fff ---         0      2000
+    e1af4000-e1b08fff rw-         0     15000  [anon:scudo:secondary]
+    e1b09000-e1b0afff ---         0      2000
+    e1b0b000-e1b1ffff rw-         0     15000  [anon:scudo:secondary]
+    e1b20000-e1b21fff ---         0      2000
+    e1b22000-e1b36fff rw-         0     15000  [anon:scudo:secondary]
+    e1b37000-e1b38fff ---         0      2000
+    e1b39000-e1b4dfff rw-         0     15000  [anon:scudo:secondary]
+    e1b4e000-e1b4ffff ---         0      2000
+    e1b50000-e1b64fff rw-         0     15000  [anon:scudo:secondary]
+    e1b65000-e1b66fff ---         0      2000
+    e1b67000-e1b7bfff rw-         0     15000  [anon:scudo:secondary]
+    e1b7c000-e1b7dfff ---         0      2000
+    e1b7e000-e1b92fff rw-         0     15000  [anon:scudo:secondary]
+    e1b93000-e1b94fff ---         0      2000
+    e1b95000-e1ba9fff rw-         0     15000  [anon:scudo:secondary]
+    e1baa000-e1babfff ---         0      2000
+    e1bac000-e1bc0fff rw-         0     15000  [anon:scudo:secondary]
+    e1bc1000-e1bc2fff ---         0      2000
+    e1bc3000-e1bd7fff rw-         0     15000  [anon:scudo:secondary]
+    e1bd8000-e1bd9fff ---         0      2000
+    e1bda000-e1beefff rw-         0     15000  [anon:scudo:secondary]
+    e1bef000-e1bf0fff ---         0      2000
+    e1bf1000-e1c05fff rw-         0     15000  [anon:scudo:secondary]
+    e1c06000-e1c07fff ---         0      2000
+    e1c08000-e1c1cfff rw-         0     15000  [anon:scudo:secondary]
+    e1c1d000-e1c1efff ---         0      2000
+    e1c1f000-e1c33fff rw-         0     15000  [anon:scudo:secondary]
+    e1c34000-e1c35fff ---         0      2000
+    e1c36000-e1c4afff rw-         0     15000  [anon:scudo:secondary]
+    e1c4b000-e1c4cfff ---         0      2000
+    e1c4d000-e1c61fff rw-         0     15000  [anon:scudo:secondary]
+    e1c62000-e1c63fff ---         0      2000
+    e1c64000-e1c78fff rw-         0     15000  [anon:scudo:secondary]
+    e1c79000-e1c79fff ---         0      1000
+    e2040000-e207ffff rw-         0     40000  [anon:scudo:primary]
+    e255e000-e255efff ---         0      1000
+    e255f000-e263bfff rw-         0     dd000  [anon:scudo:secondary]
+    e263c000-e263cfff ---         0      1000
+    e283f000-e283ffff ---         0      1000
+    e2840000-e293efff rw-         0     ff000  [anon:stack_and_tls:7777]
+    e293f000-e293ffff ---         0      1000
+    e2940000-e297ffff rw-         0     40000  [anon:scudo:primary]
+    e29b8000-e29b8fff ---         0      1000
+    e29b9000-e2a95fff rw-         0     dd000  [anon:scudo:secondary]
+    e2a96000-e2a96fff ---         0      1000
+    e2ac0000-e2b7ffff rw-         0     c0000  [anon:scudo:primary]
+    e2b98000-e2b98fff r--         0      1000  /vendor/lib/libformatConverter.unifunc.so (BuildId: f202f88efda2d26a1167ab1c2093f085) (load bias 0x1000)
+    e2b99000-e2b99fff r-x         0      1000  /vendor/lib/libformatConverter.unifunc.so (BuildId: f202f88efda2d26a1167ab1c2093f085) (load bias 0x1000)
+    e2b9a000-e2b9afff r--         0      1000  /vendor/lib/libformatConverter.unifunc.so (BuildId: f202f88efda2d26a1167ab1c2093f085) (load bias 0x1000)
+    e2bcf000-e2ccffff rw-         0    101000  /dev/ashmem/MessageQueue_5800_5878 (deleted)
+    e2cd0000-e2dd0fff rw-         0    101000  /dev/ashmem/MessageQueue_5800_5878 (deleted)
+    e2dd1000-e2dd1fff ---         0      1000
+    e2dd2000-e2ed0fff rw-         0     ff000  [anon:stack_and_tls:7371]
+    e2ed1000-e2ed2fff ---         0      2000
+    e2ed3000-e2fd1fff rw-         0     ff000  [anon:stack_and_tls:7370]
+    e2fd2000-e2fd3fff ---         0      2000
+    e2fd4000-e30d2fff rw-         0     ff000  [anon:stack_and_tls:7369]
+    e30d3000-e30d3fff ---         0      1000
+    e30d4000-e30d4fff r--         0      1000  /system/lib/android.hardware.configstore-utils.so (BuildId: c770a70e76a5f5bbf97d99c6de39d781) (load bias 0x1000)
+    e30d5000-e30d5fff r-x         0      1000  /system/lib/android.hardware.configstore-utils.so (BuildId: c770a70e76a5f5bbf97d99c6de39d781) (load bias 0x1000)
+    e30d6000-e30d6fff r--         0      1000  /system/lib/android.hardware.configstore-utils.so (BuildId: c770a70e76a5f5bbf97d99c6de39d781) (load bias 0x1000)
+    e310b000-e310cfff r--         0      2000  /system/lib/libutilscallstack.so (BuildId: 584eb30d288c02735ceea0d216abfa87) (load bias 0x1000)
+    e310d000-e310efff r-x      1000      2000  /system/lib/libutilscallstack.so (BuildId: 584eb30d288c02735ceea0d216abfa87) (load bias 0x1000)
+    e310f000-e3110fff r--      2000      2000  /system/lib/libutilscallstack.so (BuildId: 584eb30d288c02735ceea0d216abfa87) (load bias 0x1000)
+    e3143000-e314afff r--         0      8000  /system/lib/libSurfaceFlingerProp.so (BuildId: 12784c72eb52d583aa54495a3d34052e) (load bias 0x1000)
+    e314b000-e3151fff r-x      7000      7000  /system/lib/libSurfaceFlingerProp.so (BuildId: 12784c72eb52d583aa54495a3d34052e) (load bias 0x1000)
+    e3152000-e3152fff r--      d000      1000  /system/lib/libSurfaceFlingerProp.so (BuildId: 12784c72eb52d583aa54495a3d34052e) (load bias 0x1000)
+    e3153000-e3153fff rw-      d000      1000  /system/lib/libSurfaceFlingerProp.so (BuildId: 12784c72eb52d583aa54495a3d34052e) (load bias 0x1000)
+    e31a2000-e31a7fff r--         0      6000  /vendor/lib/hw/gralloc.exynos9820.so (BuildId: ea5f9709645606ee7fa8225796cfda03) (load bias 0x1000)
+    e31a8000-e31b0fff r-x      5000      9000  /vendor/lib/hw/gralloc.exynos9820.so (BuildId: ea5f9709645606ee7fa8225796cfda03) (load bias 0x1000)
+    e31b1000-e31b1fff r--      d000      1000  /vendor/lib/hw/gralloc.exynos9820.so (BuildId: ea5f9709645606ee7fa8225796cfda03) (load bias 0x1000)
+    e31b2000-e31b2fff rw-      d000      1000  /vendor/lib/hw/gralloc.exynos9820.so (BuildId: ea5f9709645606ee7fa8225796cfda03) (load bias 0x1000)
+    e31ce000-e31ecfff r--         0     1f000  /system/lib/libunwindstack.so (BuildId: fc0f37a163ebd6fc366ffd62df526f4a) (load bias 0x1000)
+    e31ed000-e322dfff r-x     1e000     41000  /system/lib/libunwindstack.so (BuildId: fc0f37a163ebd6fc366ffd62df526f4a) (load bias 0x1000)
+    e322e000-e3230fff r--     5e000      3000  /system/lib/libunwindstack.so (BuildId: fc0f37a163ebd6fc366ffd62df526f4a) (load bias 0x1000)
+    e3231000-e3231fff rw-     60000      1000  /system/lib/libunwindstack.so (BuildId: fc0f37a163ebd6fc366ffd62df526f4a) (load bias 0x1000)
+    e3251000-e325afff r--         0      a000  /system/lib/android.hardware.configstore@1.1.so (BuildId: 868af8878e0d3f261a633df589d2e1a0) (load bias 0x1000)
+    e325b000-e3261fff r-x      9000      7000  /system/lib/android.hardware.configstore@1.1.so (BuildId: 868af8878e0d3f261a633df589d2e1a0) (load bias 0x1000)
+    e3262000-e3262fff r--      f000      1000  /system/lib/android.hardware.configstore@1.1.so (BuildId: 868af8878e0d3f261a633df589d2e1a0) (load bias 0x1000)
+    e3263000-e3263fff rw-      f000      1000  /system/lib/android.hardware.configstore@1.1.so (BuildId: 868af8878e0d3f261a633df589d2e1a0) (load bias 0x1000)
+    e32b2000-e32b2fff r--         0      1000  /system/lib/libnativebridge_lazy.so (BuildId: 696de88c42f9fb2f2aff812d881a8fc6) (load bias 0x1000)
+    e32b3000-e32b3fff r-x         0      1000  /system/lib/libnativebridge_lazy.so (BuildId: 696de88c42f9fb2f2aff812d881a8fc6) (load bias 0x1000)
+    e32b4000-e32b4fff r--         0      1000  /system/lib/libnativebridge_lazy.so (BuildId: 696de88c42f9fb2f2aff812d881a8fc6) (load bias 0x1000)
+    e32b5000-e32b5fff rw-         0      1000  /system/lib/libnativebridge_lazy.so (BuildId: 696de88c42f9fb2f2aff812d881a8fc6) (load bias 0x1000)
+    e32cf000-e32d4fff r--         0      6000  /system/lib/libbacktrace.so (BuildId: d73074cfc1f46e1eb37d368ef6501137) (load bias 0x1000)
+    e32d5000-e32e7fff r-x      5000     13000  /system/lib/libbacktrace.so (BuildId: d73074cfc1f46e1eb37d368ef6501137) (load bias 0x1000)
+    e32e8000-e32e9fff r--     17000      2000  /system/lib/libbacktrace.so (BuildId: d73074cfc1f46e1eb37d368ef6501137) (load bias 0x1000)
+    e32ea000-e32eafff rw-     18000      1000  /system/lib/libbacktrace.so (BuildId: d73074cfc1f46e1eb37d368ef6501137) (load bias 0x1000)
+    e3304000-e3304fff r--         0      1000  /system/lib/libnativeloader_lazy.so (BuildId: 25b4089a8e6e3b3969a5e67d7bbc9965) (load bias 0x1000)
+    e3305000-e3305fff r-x         0      1000  /system/lib/libnativeloader_lazy.so (BuildId: 25b4089a8e6e3b3969a5e67d7bbc9965) (load bias 0x1000)
+    e3306000-e3306fff r--         0      1000  /system/lib/libnativeloader_lazy.so (BuildId: 25b4089a8e6e3b3969a5e67d7bbc9965) (load bias 0x1000)
+    e3307000-e3307fff rw-         0      1000  /system/lib/libnativeloader_lazy.so (BuildId: 25b4089a8e6e3b3969a5e67d7bbc9965) (load bias 0x1000)
+    e3348000-e3351fff r--         0      a000  /system/lib/android.hardware.configstore@1.0.so (BuildId: 32bf0026f4737c143b9b18805d59989e) (load bias 0x1000)
+    e3352000-e335afff r-x      9000      9000  /system/lib/android.hardware.configstore@1.0.so (BuildId: 32bf0026f4737c143b9b18805d59989e) (load bias 0x1000)
+    e335b000-e335cfff r--     11000      2000  /system/lib/android.hardware.configstore@1.0.so (BuildId: 32bf0026f4737c143b9b18805d59989e) (load bias 0x1000)
+    e335d000-e335dfff rw-     12000      1000  /system/lib/android.hardware.configstore@1.0.so (BuildId: 32bf0026f4737c143b9b18805d59989e) (load bias 0x1000)
+    e338e000-e339bfff r--         0      e000  /system/lib/libEGL.so (BuildId: cdf57a0f6cb50d47843c727e5c250558) (load bias 0x1000)
+    e339c000-e33b5fff r-x      d000     1a000  /system/lib/libEGL.so (BuildId: cdf57a0f6cb50d47843c727e5c250558) (load bias 0x1000)
+    e33b6000-e33b8fff r--     26000      3000  /system/lib/libEGL.so (BuildId: cdf57a0f6cb50d47843c727e5c250558) (load bias 0x1000)
+    e33b9000-e33bafff rw-     28000      2000  /system/lib/libEGL.so (BuildId: cdf57a0f6cb50d47843c727e5c250558) (load bias 0x1000)
+    e33bb000-e33befff rw-         0      4000  [anon:.bss]
+    e33d9000-e33dcfff r--         0      4000  /system/lib/liblzma.so (BuildId: 93d004e182e7a6c2e1cafb08c4f1efdb) (load bias 0x1000)
+    e33dd000-e33f4fff r-x      3000     18000  /system/lib/liblzma.so (BuildId: 93d004e182e7a6c2e1cafb08c4f1efdb) (load bias 0x1000)
+    e33f5000-e33f5fff r--     1a000      1000  /system/lib/liblzma.so (BuildId: 93d004e182e7a6c2e1cafb08c4f1efdb) (load bias 0x1000)
+    e33f6000-e33f6fff rw-     1a000      1000  /system/lib/liblzma.so (BuildId: 93d004e182e7a6c2e1cafb08c4f1efdb) (load bias 0x1000)
+    e33f7000-e33fcfff rw-         0      6000  [anon:.bss]
+    e3427000-e342bfff r--         0      5000  /system/lib/libgraphicsenv.so (BuildId: 0512a2ebd4c0fb1450fdb1a222044ba0) (load bias 0x1000)
+    e342c000-e342ffff r-x      4000      4000  /system/lib/libgraphicsenv.so (BuildId: 0512a2ebd4c0fb1450fdb1a222044ba0) (load bias 0x1000)
+    e3430000-e3431fff r--      7000      2000  /system/lib/libgraphicsenv.so (BuildId: 0512a2ebd4c0fb1450fdb1a222044ba0) (load bias 0x1000)
+    e3432000-e3432fff rw-      8000      1000  /system/lib/libgraphicsenv.so (BuildId: 0512a2ebd4c0fb1450fdb1a222044ba0) (load bias 0x1000)
+    e346e000-e3471fff r--         0      4000  /system/lib/libGLESv1_CM.so (BuildId: 70fae821ec5fafd97a2cab948cd5a556) (load bias 0x1000)
+    e3472000-e3473fff r-x      3000      2000  /system/lib/libGLESv1_CM.so (BuildId: 70fae821ec5fafd97a2cab948cd5a556) (load bias 0x1000)
+    e3474000-e3475fff r--      4000      2000  /system/lib/libGLESv1_CM.so (BuildId: 70fae821ec5fafd97a2cab948cd5a556) (load bias 0x1000)
+    e349d000-e349efff r--         0      2000  /vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl.so (BuildId: b9e3d5ce8f65dfce8084edef9a5fa352) (load bias 0x1000)
+    e349f000-e34a1fff r-x      1000      3000  /vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl.so (BuildId: b9e3d5ce8f65dfce8084edef9a5fa352) (load bias 0x1000)
+    e34a2000-e34a3fff r--      3000      2000  /vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl.so (BuildId: b9e3d5ce8f65dfce8084edef9a5fa352) (load bias 0x1000)
+    e34a4000-e34a4fff rw-      4000      1000  /vendor/lib/hw/android.hardware.graphics.mapper@2.0-impl.so (BuildId: b9e3d5ce8f65dfce8084edef9a5fa352) (load bias 0x1000)
+    e34c0000-e367ffff rw-         0    1c0000  [anon:scudo:primary]
+    e36be000-e36befff ---         0      1000
+    e36bf000-e37bdfff rw-         0     ff000  [anon:stack_and_tls:5878]
+    e37be000-e37bffff ---         0      2000
+    e37c0000-e38befff rw-         0     ff000  [anon:stack_and_tls:5876]
+    e38bf000-e38bffff ---         0      1000
+    e38c0000-e3b7ffff rw-         0    2c0000  [anon:scudo:primary]
+    e3b9e000-e3ba0fff r--         0      3000  /vendor/lib/libdualcapture_interface.so (BuildId: e43f3ab4f474d24f36696289d4e69853) (load bias 0x1000)
+    e3ba1000-e3ba3fff r-x      2000      3000  /vendor/lib/libdualcapture_interface.so (BuildId: e43f3ab4f474d24f36696289d4e69853) (load bias 0x1000)
+    e3ba4000-e3ba4fff r--      4000      1000  /vendor/lib/libdualcapture_interface.so (BuildId: e43f3ab4f474d24f36696289d4e69853) (load bias 0x1000)
+    e3ba5000-e3ba5fff rw-      4000      1000  /vendor/lib/libdualcapture_interface.so (BuildId: e43f3ab4f474d24f36696289d4e69853) (load bias 0x1000)
+    e3bc1000-e3eb1fff r-x         0    2f1000  /vendor/lib/libdualcapture.so (BuildId: 0a70cc003f46a43a6eccbbd20403a3b0393ebd43)
+    e3eb2000-e3eb2fff ---         0      1000
+    e3eb3000-e3eb3fff r--    2f1000      1000  /vendor/lib/libdualcapture.so (BuildId: 0a70cc003f46a43a6eccbbd20403a3b0393ebd43)
+    e3eb4000-e3eb5fff rw-    2f2000      2000  /vendor/lib/libdualcapture.so (BuildId: 0a70cc003f46a43a6eccbbd20403a3b0393ebd43)
+    e3eb6000-e3ebbfff rw-         0      6000  [anon:.bss]
+    e3ec0000-e407ffff rw-         0    1c0000  [anon:scudo:primary]
+    e40ad000-e40affff r--         0      3000  /vendor/lib/libdualpreview_interface.so (BuildId: 5b6cbd536bb23ba2fcbb908a8686ce42) (load bias 0x1000)
+    e40b0000-e40b2fff r-x      2000      3000  /vendor/lib/libdualpreview_interface.so (BuildId: 5b6cbd536bb23ba2fcbb908a8686ce42) (load bias 0x1000)
+    e40b3000-e40b3fff r--      4000      1000  /vendor/lib/libdualpreview_interface.so (BuildId: 5b6cbd536bb23ba2fcbb908a8686ce42) (load bias 0x1000)
+    e40b4000-e40b4fff rw-      4000      1000  /vendor/lib/libdualpreview_interface.so (BuildId: 5b6cbd536bb23ba2fcbb908a8686ce42) (load bias 0x1000)
+    e40ca000-e415efff r-x         0     95000  /vendor/lib/libdualcam_optical_zoom.so (BuildId: 57e92ea951b5ce58d306a801f3c7f5cfdfb1a234)
+    e415f000-e415ffff r--     94000      1000  /vendor/lib/libdualcam_optical_zoom.so (BuildId: 57e92ea951b5ce58d306a801f3c7f5cfdfb1a234)
+    e4160000-e4161fff rw-     95000      2000  /vendor/lib/libdualcam_optical_zoom.so (BuildId: 57e92ea951b5ce58d306a801f3c7f5cfdfb1a234)
+    e419a000-e46edfff r--         0    554000  /vendor/lib/egl/libGLES_mali.so (BuildId: 3e9056aacd9b79ed572c8d0884b2d878) (load bias 0x1000)
+    e46ee000-e5babfff r-x    553000   14be000  /vendor/lib/egl/libGLES_mali.so (BuildId: 3e9056aacd9b79ed572c8d0884b2d878) (load bias 0x1000)
+    e5bac000-e5caefff r--   1a10000    103000  /vendor/lib/egl/libGLES_mali.so (BuildId: 3e9056aacd9b79ed572c8d0884b2d878) (load bias 0x1000)
+    e5caf000-e5ce9fff rw-   1b12000     3b000  /vendor/lib/egl/libGLES_mali.so (BuildId: 3e9056aacd9b79ed572c8d0884b2d878) (load bias 0x1000)
+    e5cea000-e5d1efff rw-         0     35000  [anon:.bss]
+    e5d40000-e5ffffff rw-         0    2c0000  [anon:scudo:primary]
+    e6002000-e60f2fff r-x         0     f1000  /vendor/lib/libLocalTM_preview_core.so (BuildId: bbd5a2b58dc6b3b81482c4578f2ff15216745bdd)
+    e60f3000-e60f3fff ---         0      1000
+    e60f4000-e60f5fff r--     f1000      2000  /vendor/lib/libLocalTM_preview_core.so (BuildId: bbd5a2b58dc6b3b81482c4578f2ff15216745bdd)
+    e60f6000-e60fafff rw-     f3000      5000  /vendor/lib/libLocalTM_preview_core.so (BuildId: bbd5a2b58dc6b3b81482c4578f2ff15216745bdd)
+    e60fb000-e60fcfff rw-         0      2000  [anon:.bss]
+    e6136000-e6136fff r--         0      1000  /apex/com.android.vndk.v31/lib/libion.so (BuildId: 672a2ec90024e96d5cc17a18a69803fe) (load bias 0x1000)
+    e6137000-e6138fff r-x         0      2000  /apex/com.android.vndk.v31/lib/libion.so (BuildId: 672a2ec90024e96d5cc17a18a69803fe) (load bias 0x1000)
+    e6139000-e6139fff r--      1000      1000  /apex/com.android.vndk.v31/lib/libion.so (BuildId: 672a2ec90024e96d5cc17a18a69803fe) (load bias 0x1000)
+    e613a000-e613afff rw-      1000      1000  /apex/com.android.vndk.v31/lib/libion.so (BuildId: 672a2ec90024e96d5cc17a18a69803fe) (load bias 0x1000)
+    e615f000-e615ffff r--         0      1000  /vendor/lib/libIDDQD_interface.so (BuildId: 82d48e6cdc9f9c7fbdc4eb4f1cec354a) (load bias 0x1000)
+    e6160000-e6161fff r-x         0      2000  /vendor/lib/libIDDQD_interface.so (BuildId: 82d48e6cdc9f9c7fbdc4eb4f1cec354a) (load bias 0x1000)
+    e6162000-e6162fff r--      1000      1000  /vendor/lib/libIDDQD_interface.so (BuildId: 82d48e6cdc9f9c7fbdc4eb4f1cec354a) (load bias 0x1000)
+    e6181000-e6390fff r--         0    210000  /vendor/lib/libOpenCv.camera.samsung.so (BuildId: c8496f1c9d11101ebc93f9a46a7d9a22) (load bias 0x1000)
+    e6391000-e68b3fff r-x    20f000    523000  /vendor/lib/libOpenCv.camera.samsung.so (BuildId: c8496f1c9d11101ebc93f9a46a7d9a22) (load bias 0x1000)
+    e68b4000-e68c9fff r--    731000     16000  /vendor/lib/libOpenCv.camera.samsung.so (BuildId: c8496f1c9d11101ebc93f9a46a7d9a22) (load bias 0x1000)
+    e68ca000-e68d1fff rw-    746000      8000  /vendor/lib/libOpenCv.camera.samsung.so (BuildId: c8496f1c9d11101ebc93f9a46a7d9a22) (load bias 0x1000)
+    e68d2000-e6972fff rw-         0     a1000  [anon:.bss]
+    e6980000-e69fcfff r-x         0     7d000  /vendor/lib/libIDDQD_core.so (BuildId: a48ca4c5ccd6db99963f698b5e3eaf4cd0cdc007)
+    e69fd000-e69fdfff r--     7c000      1000  /vendor/lib/libIDDQD_core.so (BuildId: a48ca4c5ccd6db99963f698b5e3eaf4cd0cdc007)
+    e69fe000-e69fefff rw-     7d000      1000  /vendor/lib/libIDDQD_core.so (BuildId: a48ca4c5ccd6db99963f698b5e3eaf4cd0cdc007)
+    e6a00000-e6abffff rw-         0     c0000  [anon:scudo:primary]
+    e6b00000-e6c3ffff rw-         0    140000  [anon:scudo:primary]
+    e6c7f000-e6c7ffff ---         0      1000
+    e6c80000-e6d7efff rw-         0     ff000  [anon:stack_and_tls:5870]
+    e6d7f000-e6d7ffff ---         0      1000
+    e6d80000-e6f3ffff rw-         0    1c0000  [anon:scudo:primary]
+    e6f41000-e6f41fff r--         0      1000  /system/lib/android.hardware.common-V2-ndk_platform.so (BuildId: dddd954762dec153364dea7f48c800fc) (load bias 0x1000)
+    e6f42000-e6f43fff r-x         0      2000  /system/lib/android.hardware.common-V2-ndk_platform.so (BuildId: dddd954762dec153364dea7f48c800fc) (load bias 0x1000)
+    e6f44000-e6f44fff r--      1000      1000  /system/lib/android.hardware.common-V2-ndk_platform.so (BuildId: dddd954762dec153364dea7f48c800fc) (load bias 0x1000)
+    e6f45000-e6f45fff rw-      1000      1000  /system/lib/android.hardware.common-V2-ndk_platform.so (BuildId: dddd954762dec153364dea7f48c800fc) (load bias 0x1000)
+    e6f8f000-e6f90fff r--         0      2000  /vendor/lib/libhwjsqz.so (BuildId: 2954034e91ab9505aef839b7d9feded0) (load bias 0x1000)
+    e6f91000-e6f94fff r-x      1000      4000  /vendor/lib/libhwjsqz.so (BuildId: 2954034e91ab9505aef839b7d9feded0) (load bias 0x1000)
+    e6f95000-e6f95fff r--      4000      1000  /vendor/lib/libhwjsqz.so (BuildId: 2954034e91ab9505aef839b7d9feded0) (load bias 0x1000)
+    e6f96000-e6f96fff rw-      4000      1000  /vendor/lib/libhwjsqz.so (BuildId: 2954034e91ab9505aef839b7d9feded0) (load bias 0x1000)
+    e6fc6000-e6fc7fff r--         0      2000  /vendor/lib/libexynosscaler.so (BuildId: fbf96ae9bad745598295bb49a02cfd06) (load bias 0x1000)
+    e6fc8000-e6fc8fff r-x      1000      1000  /vendor/lib/libexynosscaler.so (BuildId: fbf96ae9bad745598295bb49a02cfd06) (load bias 0x1000)
+    e6fc9000-e6fc9fff r--      1000      1000  /vendor/lib/libexynosscaler.so (BuildId: fbf96ae9bad745598295bb49a02cfd06) (load bias 0x1000)
+    e700b000-e7011fff r--         0      7000  /system/lib/android.hardware.graphics.allocator@4.0.so (BuildId: 9c8645d41e7010461cb60fa3a9df61fa) (load bias 0x1000)
+    e7012000-e7017fff r-x      6000      6000  /system/lib/android.hardware.graphics.allocator@4.0.so (BuildId: 9c8645d41e7010461cb60fa3a9df61fa) (load bias 0x1000)
+    e7018000-e7018fff r--      b000      1000  /system/lib/android.hardware.graphics.allocator@4.0.so (BuildId: 9c8645d41e7010461cb60fa3a9df61fa) (load bias 0x1000)
+    e7019000-e7019fff rw-      b000      1000  /system/lib/android.hardware.graphics.allocator@4.0.so (BuildId: 9c8645d41e7010461cb60fa3a9df61fa) (load bias 0x1000)
+    e704c000-e704efff r--         0      3000  /system/lib/libnativewindow.so (BuildId: 3e550f405850757ef344911e5b3c89f4) (load bias 0x1000)
+    e704f000-e7050fff r-x      2000      2000  /system/lib/libnativewindow.so (BuildId: 3e550f405850757ef344911e5b3c89f4) (load bias 0x1000)
+    e7051000-e7051fff r--      3000      1000  /system/lib/libnativewindow.so (BuildId: 3e550f405850757ef344911e5b3c89f4) (load bias 0x1000)
+    e709f000-e70a6fff r--         0      8000  /system/lib/android.hardware.graphics.mapper@2.0.so (BuildId: c9c4756cbe22d8a6a650144f920f3768) (load bias 0x1000)
+    e70a7000-e70adfff r-x      7000      7000  /system/lib/android.hardware.graphics.mapper@2.0.so (BuildId: c9c4756cbe22d8a6a650144f920f3768) (load bias 0x1000)
+    e70ae000-e70affff r--      d000      2000  /system/lib/android.hardware.graphics.mapper@2.0.so (BuildId: c9c4756cbe22d8a6a650144f920f3768) (load bias 0x1000)
+    e70b0000-e70b0fff rw-      e000      1000  /system/lib/android.hardware.graphics.mapper@2.0.so (BuildId: c9c4756cbe22d8a6a650144f920f3768) (load bias 0x1000)
+    e70da000-e70dffff r--         0      6000  /system/lib/libgralloctypes.so (BuildId: dcdab6c7c2ffb18aaccacd051edbab3a) (load bias 0x1000)
+    e70e0000-e70e6fff r-x      5000      7000  /system/lib/libgralloctypes.so (BuildId: dcdab6c7c2ffb18aaccacd051edbab3a) (load bias 0x1000)
+    e70e7000-e70e7fff r--      b000      1000  /system/lib/libgralloctypes.so (BuildId: dcdab6c7c2ffb18aaccacd051edbab3a) (load bias 0x1000)
+    e70e8000-e70e8fff rw-      b000      1000  /system/lib/libgralloctypes.so (BuildId: dcdab6c7c2ffb18aaccacd051edbab3a) (load bias 0x1000)
+    e70e9000-e70e9fff rw-         0      1000  [anon:.bss]
+    e7107000-e7108fff r--         0      2000  /vendor/lib/libuniplugin.so (BuildId: ab0e50a108d5a7ad11030391e83695c2) (load bias 0x1000)
+    e7109000-e7109fff r-x      1000      1000  /vendor/lib/libuniplugin.so (BuildId: ab0e50a108d5a7ad11030391e83695c2) (load bias 0x1000)
+    e710a000-e710bfff r--      1000      2000  /vendor/lib/libuniplugin.so (BuildId: ab0e50a108d5a7ad11030391e83695c2) (load bias 0x1000)
+    e710c000-e710cfff rw-      2000      1000  /vendor/lib/libuniplugin.so (BuildId: ab0e50a108d5a7ad11030391e83695c2) (load bias 0x1000)
+    e7157000-e7158fff r--         0      2000  /vendor/lib/libgiantmscl.so (BuildId: 36d41daabe9c67cdf707e286582513c8) (load bias 0x1000)
+    e7159000-e715bfff r-x      1000      3000  /vendor/lib/libgiantmscl.so (BuildId: 36d41daabe9c67cdf707e286582513c8) (load bias 0x1000)
+    e715c000-e715cfff r--      3000      1000  /vendor/lib/libgiantmscl.so (BuildId: 36d41daabe9c67cdf707e286582513c8) (load bias 0x1000)
+    e715d000-e715dfff rw-      3000      1000  /vendor/lib/libgiantmscl.so (BuildId: 36d41daabe9c67cdf707e286582513c8) (load bias 0x1000)
+    e7184000-e7186fff r--         0      3000  /vendor/lib/libsecnativefeature.so (BuildId: 29fe889cae2c32095f38ebb1092d6552) (load bias 0x1000)
+    e7187000-e7189fff r-x      2000      3000  /vendor/lib/libsecnativefeature.so (BuildId: 29fe889cae2c32095f38ebb1092d6552) (load bias 0x1000)
+    e718a000-e718afff r--      4000      1000  /vendor/lib/libsecnativefeature.so (BuildId: 29fe889cae2c32095f38ebb1092d6552) (load bias 0x1000)
+    e718b000-e718bfff rw-      4000      1000  /vendor/lib/libsecnativefeature.so (BuildId: 29fe889cae2c32095f38ebb1092d6552) (load bias 0x1000)
+    e71df000-e71e4fff r--         0      6000  /apex/com.android.vndk.v31/lib/libz.so (BuildId: 5b613469b1756af27377deca54116423) (load bias 0x1000)
+    e71e5000-e71f0fff r-x      5000      c000  /apex/com.android.vndk.v31/lib/libz.so (BuildId: 5b613469b1756af27377deca54116423) (load bias 0x1000)
+    e71f1000-e71f1fff r--     10000      1000  /apex/com.android.vndk.v31/lib/libz.so (BuildId: 5b613469b1756af27377deca54116423) (load bias 0x1000)
+    e71f2000-e71f2fff rw-     10000      1000  /apex/com.android.vndk.v31/lib/libz.so (BuildId: 5b613469b1756af27377deca54116423) (load bias 0x1000)
+    e7218000-e7219fff r--         0      2000  /vendor/lib/libexynosv4l2.so (BuildId: 2e1d564ad5a85bb861c82bed2dd1db7e) (load bias 0x1000)
+    e721a000-e721cfff r-x      1000      3000  /vendor/lib/libexynosv4l2.so (BuildId: 2e1d564ad5a85bb861c82bed2dd1db7e) (load bias 0x1000)
+    e721d000-e721dfff r--      3000      1000  /vendor/lib/libexynosv4l2.so (BuildId: 2e1d564ad5a85bb861c82bed2dd1db7e) (load bias 0x1000)
+    e7258000-e725efff r--         0      7000  /system/lib/android.hardware.graphics.allocator@2.0.so (BuildId: e279cd21d6cb10fde1af1486279f9c8a) (load bias 0x1000)
+    e725f000-e7264fff r-x      6000      6000  /system/lib/android.hardware.graphics.allocator@2.0.so (BuildId: e279cd21d6cb10fde1af1486279f9c8a) (load bias 0x1000)
+    e7265000-e7266fff r--      b000      2000  /system/lib/android.hardware.graphics.allocator@2.0.so (BuildId: e279cd21d6cb10fde1af1486279f9c8a) (load bias 0x1000)
+    e7267000-e7267fff rw-      c000      1000  /system/lib/android.hardware.graphics.allocator@2.0.so (BuildId: e279cd21d6cb10fde1af1486279f9c8a) (load bias 0x1000)
+    e729a000-e72a2fff r--         0      9000  /system/lib/android.hardware.graphics.mapper@3.0.so (BuildId: 5247242e66ddb79805edd15b6651ad0f) (load bias 0x1000)
+    e72a3000-e72a9fff r-x      8000      7000  /system/lib/android.hardware.graphics.mapper@3.0.so (BuildId: 5247242e66ddb79805edd15b6651ad0f) (load bias 0x1000)
+    e72aa000-e72abfff r--      e000      2000  /system/lib/android.hardware.graphics.mapper@3.0.so (BuildId: 5247242e66ddb79805edd15b6651ad0f) (load bias 0x1000)
+    e72ac000-e72acfff rw-      f000      1000  /system/lib/android.hardware.graphics.mapper@3.0.so (BuildId: 5247242e66ddb79805edd15b6651ad0f) (load bias 0x1000)
+    e72c0000-e72c2fff r--         0      3000  /apex/com.android.vndk.v31/lib/libexpat.so (BuildId: 1f624fa592e758aa673bdbfba868619b) (load bias 0x1000)
+    e72c3000-e72d5fff r-x      2000     13000  /apex/com.android.vndk.v31/lib/libexpat.so (BuildId: 1f624fa592e758aa673bdbfba868619b) (load bias 0x1000)
+    e72d6000-e72d8fff r--     14000      3000  /apex/com.android.vndk.v31/lib/libexpat.so (BuildId: 1f624fa592e758aa673bdbfba868619b) (load bias 0x1000)
+    e7300000-e732efff r--         0     2f000  /system/lib/libhidlbase.so (BuildId: 21a496fbbc31e3e8da44ccd9bacfcdbd) (load bias 0x1000)
+    e732f000-e736ffff r-x     2e000     41000  /system/lib/libhidlbase.so (BuildId: 21a496fbbc31e3e8da44ccd9bacfcdbd) (load bias 0x1000)
+    e7370000-e7375fff r--     6e000      6000  /system/lib/libhidlbase.so (BuildId: 21a496fbbc31e3e8da44ccd9bacfcdbd) (load bias 0x1000)
+    e7376000-e7376fff rw-     73000      1000  /system/lib/libhidlbase.so (BuildId: 21a496fbbc31e3e8da44ccd9bacfcdbd) (load bias 0x1000)
+    e73b4000-e73b5fff r--         0      2000  /vendor/lib/libGrallocWrapper.so (BuildId: 2f43911135409dbbce708b412bb45651) (load bias 0x1000)
+    e73b6000-e73b6fff r-x      1000      1000  /vendor/lib/libGrallocWrapper.so (BuildId: 2f43911135409dbbce708b412bb45651) (load bias 0x1000)
+    e73b7000-e73b8fff r--      1000      2000  /vendor/lib/libGrallocWrapper.so (BuildId: 2f43911135409dbbce708b412bb45651) (load bias 0x1000)
+    e73e4000-e73e4fff r--         0      1000  /vendor/lib/libuniapi.so (BuildId: d017c1f7a14812557a4f392a438959b0) (load bias 0x1000)
+    e73e5000-e73e6fff r-x         0      2000  /vendor/lib/libuniapi.so (BuildId: d017c1f7a14812557a4f392a438959b0) (load bias 0x1000)
+    e73e7000-e73e7fff r--      1000      1000  /vendor/lib/libuniapi.so (BuildId: d017c1f7a14812557a4f392a438959b0) (load bias 0x1000)
+    e73e8000-e73e8fff rw-      1000      1000  /vendor/lib/libuniapi.so (BuildId: d017c1f7a14812557a4f392a438959b0) (load bias 0x1000)
+    e7416000-e7416fff r--         0      1000  /system/lib/android.hardware.graphics.common@1.2.so (BuildId: 16f78bc81a3f75bcbe145e7a9f76731c) (load bias 0x1000)
+    e7417000-e7417fff r-x         0      1000  /system/lib/android.hardware.graphics.common@1.2.so (BuildId: 16f78bc81a3f75bcbe145e7a9f76731c) (load bias 0x1000)
+    e7418000-e7418fff r--         0      1000  /system/lib/android.hardware.graphics.common@1.2.so (BuildId: 16f78bc81a3f75bcbe145e7a9f76731c) (load bias 0x1000)
+    e7467000-e7469fff r--         0      3000  /vendor/lib/hw/camera.exynos9820.so (BuildId: 6c90a8613e2373eea1d4b2adf962b124) (load bias 0x1000)
+    e746a000-e746dfff r-x      2000      4000  /vendor/lib/hw/camera.exynos9820.so (BuildId: 6c90a8613e2373eea1d4b2adf962b124) (load bias 0x1000)
+    e746e000-e746efff r--      5000      1000  /vendor/lib/hw/camera.exynos9820.so (BuildId: 6c90a8613e2373eea1d4b2adf962b124) (load bias 0x1000)
+    e746f000-e746ffff rw-      5000      1000  /vendor/lib/hw/camera.exynos9820.so (BuildId: 6c90a8613e2373eea1d4b2adf962b124) (load bias 0x1000)
+    e7470000-e7470fff rw-         0      1000  [anon:.bss]
+    e7490000-e7490fff r--         0      1000  /vendor/lib/libcsc.so (BuildId: bc0dc3f268afd50137bdc89cc8309ea1) (load bias 0x1000)
+    e7491000-e7495fff r-x         0      5000  /vendor/lib/libcsc.so (BuildId: bc0dc3f268afd50137bdc89cc8309ea1) (load bias 0x1000)
+    e7496000-e7497fff r--      4000      2000  /vendor/lib/libcsc.so (BuildId: bc0dc3f268afd50137bdc89cc8309ea1) (load bias 0x1000)
+    e74f6000-e74f7fff r--         0      2000  /apex/com.android.vndk.v31/lib/libhardware_legacy.so (BuildId: 33df05230c3e2a3dd843afaf8da0a7a9) (load bias 0x1000)
+    e74f8000-e74fafff r-x      1000      3000  /apex/com.android.vndk.v31/lib/libhardware_legacy.so (BuildId: 33df05230c3e2a3dd843afaf8da0a7a9) (load bias 0x1000)
+    e74fb000-e74fbfff r--      3000      1000  /apex/com.android.vndk.v31/lib/libhardware_legacy.so (BuildId: 33df05230c3e2a3dd843afaf8da0a7a9) (load bias 0x1000)
+    e74fc000-e74fcfff rw-      3000      1000  /apex/com.android.vndk.v31/lib/libhardware_legacy.so (BuildId: 33df05230c3e2a3dd843afaf8da0a7a9) (load bias 0x1000)
+    e752a000-e752afff r--         0      1000  /vendor/lib/libhidltransport.so (BuildId: b7b8f33cd1f4f4040d25adf4d2eae31c) (load bias 0x1000)
+    e752b000-e752bfff r-x         0      1000  /vendor/lib/libhidltransport.so (BuildId: b7b8f33cd1f4f4040d25adf4d2eae31c) (load bias 0x1000)
+    e752c000-e752cfff r--         0      1000  /vendor/lib/libhidltransport.so (BuildId: b7b8f33cd1f4f4040d25adf4d2eae31c) (load bias 0x1000)
+    e755b000-e7578fff r-x         0     1e000  /vendor/lib/libSEF.quram.so (BuildId: 6926eb561fd628094a4d11eb400548b3)
+    e7579000-e7579fff ---         0      1000
+    e757a000-e757afff r--     1e000      1000  /vendor/lib/libSEF.quram.so (BuildId: 6926eb561fd628094a4d11eb400548b3)
+    e757b000-e757bfff rw-     1f000      1000  /vendor/lib/libSEF.quram.so (BuildId: 6926eb561fd628094a4d11eb400548b3)
+    e758e000-e758efff r--         0      1000  /system/lib/android.hardware.graphics.common@1.0.so (BuildId: 9bb22b0fcf6189e7432d88a132c5858b) (load bias 0x1000)
+    e758f000-e758ffff r-x         0      1000  /system/lib/android.hardware.graphics.common@1.0.so (BuildId: 9bb22b0fcf6189e7432d88a132c5858b) (load bias 0x1000)
+    e7590000-e7590fff r--         0      1000  /system/lib/android.hardware.graphics.common@1.0.so (BuildId: 9bb22b0fcf6189e7432d88a132c5858b) (load bias 0x1000)
+    e75c1000-e75dbfff r--         0     1b000  /system/lib/libui.so (BuildId: 4d9fa207de81bce21bd959dbf6ad06d4) (load bias 0x1000)
+    e75dc000-e75f5fff r-x     1a000     1a000  /system/lib/libui.so (BuildId: 4d9fa207de81bce21bd959dbf6ad06d4) (load bias 0x1000)
+    e75f6000-e75f7fff r--     33000      2000  /system/lib/libui.so (BuildId: 4d9fa207de81bce21bd959dbf6ad06d4) (load bias 0x1000)
+    e75f8000-e75f8fff rw-     34000      1000  /system/lib/libui.so (BuildId: 4d9fa207de81bce21bd959dbf6ad06d4) (load bias 0x1000)
+    e75f9000-e75fafff rw-         0      2000  [anon:.bss]
+    e761b000-e7621fff r--         0      7000  /vendor/lib/libacryl.so (BuildId: 8ee8031d19fdc30a3cba814b5b9e8663) (load bias 0x1000)
+    e7622000-e762cfff r-x      6000      b000  /vendor/lib/libacryl.so (BuildId: 8ee8031d19fdc30a3cba814b5b9e8663) (load bias 0x1000)
+    e762d000-e762dfff r--     10000      1000  /vendor/lib/libacryl.so (BuildId: 8ee8031d19fdc30a3cba814b5b9e8663) (load bias 0x1000)
+    e762e000-e762ffff rw-     10000      2000  /vendor/lib/libacryl.so (BuildId: 8ee8031d19fdc30a3cba814b5b9e8663) (load bias 0x1000)
+    e765c000-e7664fff r--         0      9000  /apex/com.android.vndk.v31/lib/android.system.suspend@1.0.so (BuildId: b3a11adb66fc19602d036d8b10989f7c) (load bias 0x1000)
+    e7665000-e766dfff r-x      8000      9000  /apex/com.android.vndk.v31/lib/android.system.suspend@1.0.so (BuildId: b3a11adb66fc19602d036d8b10989f7c) (load bias 0x1000)
+    e766e000-e766ffff r--     10000      2000  /apex/com.android.vndk.v31/lib/android.system.suspend@1.0.so (BuildId: b3a11adb66fc19602d036d8b10989f7c) (load bias 0x1000)
+    e7670000-e7670fff rw-     11000      1000  /apex/com.android.vndk.v31/lib/android.system.suspend@1.0.so (BuildId: b3a11adb66fc19602d036d8b10989f7c) (load bias 0x1000)
+    e769c000-e769efff r--         0      3000  /vendor/lib/libsensorlistener.so (BuildId: d364c9edb469bbcee86562ed74b470b3) (load bias 0x1000)
+    e769f000-e76a2fff r-x      2000      4000  /vendor/lib/libsensorlistener.so (BuildId: d364c9edb469bbcee86562ed74b470b3) (load bias 0x1000)
+    e76a3000-e76a3fff r--      5000      1000  /vendor/lib/libsensorlistener.so (BuildId: d364c9edb469bbcee86562ed74b470b3) (load bias 0x1000)
+    e76a4000-e76a4fff rw-      5000      1000  /vendor/lib/libsensorlistener.so (BuildId: d364c9edb469bbcee86562ed74b470b3) (load bias 0x1000)
+    e76d5000-e76ddfff r--         0      9000  /system/lib/android.hardware.graphics.mapper@2.1.so (BuildId: 26ff3d3ef9c03edb1ada0881769718fc) (load bias 0x1000)
+    e76de000-e76e3fff r-x      8000      6000  /system/lib/android.hardware.graphics.mapper@2.1.so (BuildId: 26ff3d3ef9c03edb1ada0881769718fc) (load bias 0x1000)
+    e76e4000-e76e5fff r--      d000      2000  /system/lib/android.hardware.graphics.mapper@2.1.so (BuildId: 26ff3d3ef9c03edb1ada0881769718fc) (load bias 0x1000)
+    e76e6000-e76e6fff rw-      e000      1000  /system/lib/android.hardware.graphics.mapper@2.1.so (BuildId: 26ff3d3ef9c03edb1ada0881769718fc) (load bias 0x1000)
+    e7710000-e7716fff r--         0      7000  /vendor/lib/libhwjpeg.so (BuildId: 09e64490716d9a767ad500a3958856f6) (load bias 0x1000)
+    e7717000-e771dfff r-x      6000      7000  /vendor/lib/libhwjpeg.so (BuildId: 09e64490716d9a767ad500a3958856f6) (load bias 0x1000)
+    e771e000-e771ffff r--      c000      2000  /vendor/lib/libhwjpeg.so (BuildId: 09e64490716d9a767ad500a3958856f6) (load bias 0x1000)
+    e7720000-e7720fff rw-      d000      1000  /vendor/lib/libhwjpeg.so (BuildId: 09e64490716d9a767ad500a3958856f6) (load bias 0x1000)
+    e7755000-e775efff r--         0      a000  /system/lib/android.hardware.graphics.mapper@4.0.so (BuildId: a11ee104e9afa89420442871d9be77c5) (load bias 0x1000)
+    e775f000-e7769fff r-x      9000      b000  /system/lib/android.hardware.graphics.mapper@4.0.so (BuildId: a11ee104e9afa89420442871d9be77c5) (load bias 0x1000)
+    e776a000-e776afff r--     13000      1000  /system/lib/android.hardware.graphics.mapper@4.0.so (BuildId: a11ee104e9afa89420442871d9be77c5) (load bias 0x1000)
+    e776b000-e776bfff rw-     13000      1000  /system/lib/android.hardware.graphics.mapper@4.0.so (BuildId: a11ee104e9afa89420442871d9be77c5) (load bias 0x1000)
+    e77a4000-e7850fff r--         0     ad000  /vendor/lib/libexynoscamera3.so (BuildId: 9cec088e352b40a6829f11ed2d402d89) (load bias 0x1000)
+    e7851000-e7946fff r-x     ac000     f6000  /vendor/lib/libexynoscamera3.so (BuildId: 9cec088e352b40a6829f11ed2d402d89) (load bias 0x1000)
+    e7947000-e794dfff r--    1a1000      7000  /vendor/lib/libexynoscamera3.so (BuildId: 9cec088e352b40a6829f11ed2d402d89) (load bias 0x1000)
+    e794e000-e7969fff rw-    1a7000     1c000  /vendor/lib/libexynoscamera3.so (BuildId: 9cec088e352b40a6829f11ed2d402d89) (load bias 0x1000)
+    e796a000-e7a2efff rw-         0     c5000  [anon:.bss]
+    e7a70000-e7a70fff r--         0      1000  /vendor/lib/libion_exynos.so (BuildId: ae80834533fd6c58d7891a8cde0e0ba3) (load bias 0x1000)
+    e7a71000-e7a73fff r-x         0      3000  /vendor/lib/libion_exynos.so (BuildId: ae80834533fd6c58d7891a8cde0e0ba3) (load bias 0x1000)
+    e7a74000-e7a74fff r--      2000      1000  /vendor/lib/libion_exynos.so (BuildId: ae80834533fd6c58d7891a8cde0e0ba3) (load bias 0x1000)
+    e7a75000-e7a75fff rw-      2000      1000  /vendor/lib/libion_exynos.so (BuildId: ae80834533fd6c58d7891a8cde0e0ba3) (load bias 0x1000)
+    e7aa9000-e7aa9fff r--         0      1000  /vendor/lib/libacryl.plugin.hdr.exynos9820.so (BuildId: f7af3e3d5af0bf62ab0a0b61a305299e) (load bias 0x1000)
+    e7aaa000-e7aabfff r-x         0      2000  /vendor/lib/libacryl.plugin.hdr.exynos9820.so (BuildId: f7af3e3d5af0bf62ab0a0b61a305299e) (load bias 0x1000)
+    e7aac000-e7aacfff r--      1000      1000  /vendor/lib/libacryl.plugin.hdr.exynos9820.so (BuildId: f7af3e3d5af0bf62ab0a0b61a305299e) (load bias 0x1000)
+    e7aad000-e7ab3fff rw-      2000      7000  /vendor/lib/libacryl.plugin.hdr.exynos9820.so (BuildId: f7af3e3d5af0bf62ab0a0b61a305299e) (load bias 0x1000)
+    e7ac8000-e7ac9fff r--         0      2000  /system/lib/android.hardware.graphics.common-V2-ndk_platform.so (BuildId: 59036969c5d3603ec08df4b76f13b742) (load bias 0x1000)
+    e7aca000-e7acbfff r-x      1000      2000  /system/lib/android.hardware.graphics.common-V2-ndk_platform.so (BuildId: 59036969c5d3603ec08df4b76f13b742) (load bias 0x1000)
+    e7acc000-e7accfff r--      2000      1000  /system/lib/android.hardware.graphics.common-V2-ndk_platform.so (BuildId: 59036969c5d3603ec08df4b76f13b742) (load bias 0x1000)
+    e7acd000-e7acdfff rw-      2000      1000  /system/lib/android.hardware.graphics.common-V2-ndk_platform.so (BuildId: 59036969c5d3603ec08df4b76f13b742) (load bias 0x1000)
+    e7b36000-e7b38fff r--         0      3000  /vendor/lib/libsecril-client.so (BuildId: 25a661fbcd2a4d764445d5c6113cedec) (load bias 0x1000)
+    e7b39000-e7b3cfff r-x      2000      4000  /vendor/lib/libsecril-client.so (BuildId: 25a661fbcd2a4d764445d5c6113cedec) (load bias 0x1000)
+    e7b3d000-e7b3dfff r--      5000      1000  /vendor/lib/libsecril-client.so (BuildId: 25a661fbcd2a4d764445d5c6113cedec) (load bias 0x1000)
+    e7b3e000-e7b3efff rw-      5000      1000  /vendor/lib/libsecril-client.so (BuildId: 25a661fbcd2a4d764445d5c6113cedec) (load bias 0x1000)
+    e7b3f000-e7b3ffff rw-         0      1000  [anon:.bss]
+    e7b73000-e7b73fff r--         0      1000  /vendor/lib/libexynosutils.so (BuildId: 2ecc88d9225596882927ae7dc4d3b587) (load bias 0x1000)
+    e7b74000-e7b75fff r-x         0      2000  /vendor/lib/libexynosutils.so (BuildId: 2ecc88d9225596882927ae7dc4d3b587) (load bias 0x1000)
+    e7b76000-e7b76fff r--      1000      1000  /vendor/lib/libexynosutils.so (BuildId: 2ecc88d9225596882927ae7dc4d3b587) (load bias 0x1000)
+    e7ba2000-e7ba8fff r--         0      7000  /system/lib/android.hardware.graphics.allocator@3.0.so (BuildId: 66a869222216e5dae788e1b8de0d463d) (load bias 0x1000)
+    e7ba9000-e7baefff r-x      6000      6000  /system/lib/android.hardware.graphics.allocator@3.0.so (BuildId: 66a869222216e5dae788e1b8de0d463d) (load bias 0x1000)
+    e7baf000-e7bb0fff r--      b000      2000  /system/lib/android.hardware.graphics.allocator@3.0.so (BuildId: 66a869222216e5dae788e1b8de0d463d) (load bias 0x1000)
+    e7bb1000-e7bb1fff rw-      c000      1000  /system/lib/android.hardware.graphics.allocator@3.0.so (BuildId: 66a869222216e5dae788e1b8de0d463d) (load bias 0x1000)
+    e7bf6000-e7bf6fff r--         0      1000  /system/lib/android.hardware.graphics.common@1.1.so (BuildId: bfd6ed96e452b60795fc1964758ed346) (load bias 0x1000)
+    e7bf7000-e7bf7fff r-x         0      1000  /system/lib/android.hardware.graphics.common@1.1.so (BuildId: bfd6ed96e452b60795fc1964758ed346) (load bias 0x1000)
+    e7bf8000-e7bf8fff r--         0      1000  /system/lib/android.hardware.graphics.common@1.1.so (BuildId: bfd6ed96e452b60795fc1964758ed346) (load bias 0x1000)
+    e7c20000-e7c28fff r--         0      9000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@2.1.so (BuildId: be13a9c60140b86da4e3c6ca55ae2055) (load bias 0x1000)
+    e7c29000-e7c2efff r-x      8000      6000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@2.1.so (BuildId: be13a9c60140b86da4e3c6ca55ae2055) (load bias 0x1000)
+    e7c2f000-e7c30fff r--      d000      2000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@2.1.so (BuildId: be13a9c60140b86da4e3c6ca55ae2055) (load bias 0x1000)
+    e7c31000-e7c31fff rw-      e000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@2.1.so (BuildId: be13a9c60140b86da4e3c6ca55ae2055) (load bias 0x1000)
+    e7c44000-e7c5efff r--         0     1b000  /apex/com.android.vndk.v31/lib/libui.so (BuildId: 199816f73fec2b9503e28a4db2b8c55f) (load bias 0x1000)
+    e7c5f000-e7c78fff r-x     1a000     1a000  /apex/com.android.vndk.v31/lib/libui.so (BuildId: 199816f73fec2b9503e28a4db2b8c55f) (load bias 0x1000)
+    e7c79000-e7c7afff r--     33000      2000  /apex/com.android.vndk.v31/lib/libui.so (BuildId: 199816f73fec2b9503e28a4db2b8c55f) (load bias 0x1000)
+    e7c7b000-e7c7bfff rw-     34000      1000  /apex/com.android.vndk.v31/lib/libui.so (BuildId: 199816f73fec2b9503e28a4db2b8c55f) (load bias 0x1000)
+    e7c7c000-e7c7dfff rw-         0      2000  [anon:.bss]
+    e7ca6000-e7cacfff r--         0      7000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@3.0.so (BuildId: dc8a6447810fff91e0b98edd7260d44e) (load bias 0x1000)
+    e7cad000-e7cb2fff r-x      6000      6000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@3.0.so (BuildId: dc8a6447810fff91e0b98edd7260d44e) (load bias 0x1000)
+    e7cb3000-e7cb4fff r--      b000      2000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@3.0.so (BuildId: dc8a6447810fff91e0b98edd7260d44e) (load bias 0x1000)
+    e7cb5000-e7cb5fff rw-      c000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@3.0.so (BuildId: dc8a6447810fff91e0b98edd7260d44e) (load bias 0x1000)
+    e7cdb000-e7d60fff r--         0     86000  /vendor/lib/unihal_main@2.1.so (BuildId: 3eede47bf9992991a513870ec0e5432f) (load bias 0x1000)
+    e7d61000-e7e10fff r-x     85000     b0000  /vendor/lib/unihal_main@2.1.so (BuildId: 3eede47bf9992991a513870ec0e5432f) (load bias 0x1000)
+    e7e11000-e7e16fff r--    134000      6000  /vendor/lib/unihal_main@2.1.so (BuildId: 3eede47bf9992991a513870ec0e5432f) (load bias 0x1000)
+    e7e17000-e7e18fff rw-    139000      2000  /vendor/lib/unihal_main@2.1.so (BuildId: 3eede47bf9992991a513870ec0e5432f) (load bias 0x1000)
+    e7e19000-e7e31fff rw-         0     19000  [anon:.bss]
+    e7e5a000-e7e5afff r--         0      1000  /vendor/lib/unihal_cutils@2.1.so (BuildId: 519076d54ffe5661db64f52089bbe3af) (load bias 0x1000)
+    e7e5b000-e7e5cfff r-x         0      2000  /vendor/lib/unihal_cutils@2.1.so (BuildId: 519076d54ffe5661db64f52089bbe3af) (load bias 0x1000)
+    e7e5d000-e7e5dfff r--      1000      1000  /vendor/lib/unihal_cutils@2.1.so (BuildId: 519076d54ffe5661db64f52089bbe3af) (load bias 0x1000)
+    e7e5e000-e7e5efff rw-      1000      1000  /vendor/lib/unihal_cutils@2.1.so (BuildId: 519076d54ffe5661db64f52089bbe3af) (load bias 0x1000)
+    e7eb1000-e7eb7fff r--         0      7000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@4.0.so (BuildId: d65303a62cdfc79c178c1d1dad4edc38) (load bias 0x1000)
+    e7eb8000-e7ebdfff r-x      6000      6000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@4.0.so (BuildId: d65303a62cdfc79c178c1d1dad4edc38) (load bias 0x1000)
+    e7ebe000-e7ebefff r--      b000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@4.0.so (BuildId: d65303a62cdfc79c178c1d1dad4edc38) (load bias 0x1000)
+    e7ebf000-e7ebffff rw-      b000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@4.0.so (BuildId: d65303a62cdfc79c178c1d1dad4edc38) (load bias 0x1000)
+    e7ed1000-e7ed1fff r--         0      1000  /system/lib/libsync.so (BuildId: 3052b35194b382c39f269902180cc23c) (load bias 0x1000)
+    e7ed2000-e7ed2fff r-x         0      1000  /system/lib/libsync.so (BuildId: 3052b35194b382c39f269902180cc23c) (load bias 0x1000)
+    e7ed3000-e7ed3fff r--         0      1000  /system/lib/libsync.so (BuildId: 3052b35194b382c39f269902180cc23c) (load bias 0x1000)
+    e7ed4000-e7ed4fff rw-         0      1000  /system/lib/libsync.so (BuildId: 3052b35194b382c39f269902180cc23c) (load bias 0x1000)
+    e7f11000-e7f14fff r--         0      4000  /vendor/lib/libsensorndkbridge.so (BuildId: f2d7a2ff99d4bf16f220dec3e8ba676a) (load bias 0x1000)
+    e7f15000-e7f19fff r-x      3000      5000  /vendor/lib/libsensorndkbridge.so (BuildId: f2d7a2ff99d4bf16f220dec3e8ba676a) (load bias 0x1000)
+    e7f1a000-e7f1afff r--      7000      1000  /vendor/lib/libsensorndkbridge.so (BuildId: f2d7a2ff99d4bf16f220dec3e8ba676a) (load bias 0x1000)
+    e7f1b000-e7f1bfff rw-      7000      1000  /vendor/lib/libsensorndkbridge.so (BuildId: f2d7a2ff99d4bf16f220dec3e8ba676a) (load bias 0x1000)
+    e7f47000-e7f4ffff r--         0      9000  /vendor/lib/android.hardware.sensors@1.0.so (BuildId: 47a9c2c50c3d97a3e48148cc1f3d44fb) (load bias 0x1000)
+    e7f50000-e7f57fff r-x      8000      8000  /vendor/lib/android.hardware.sensors@1.0.so (BuildId: 47a9c2c50c3d97a3e48148cc1f3d44fb) (load bias 0x1000)
+    e7f58000-e7f59fff r--      f000      2000  /vendor/lib/android.hardware.sensors@1.0.so (BuildId: 47a9c2c50c3d97a3e48148cc1f3d44fb) (load bias 0x1000)
+    e7f5a000-e7f5afff rw-     10000      1000  /vendor/lib/android.hardware.sensors@1.0.so (BuildId: 47a9c2c50c3d97a3e48148cc1f3d44fb) (load bias 0x1000)
+    e7f9f000-e7f9ffff r--         0      1000  /vendor/lib/libgrallocusage.so (BuildId: c6ac0041e710bb10320487a60f4e963d) (load bias 0x1000)
+    e7fa0000-e7fa0fff r-x         0      1000  /vendor/lib/libgrallocusage.so (BuildId: c6ac0041e710bb10320487a60f4e963d) (load bias 0x1000)
+    e7fa1000-e7fa1fff r--         0      1000  /vendor/lib/libgrallocusage.so (BuildId: c6ac0041e710bb10320487a60f4e963d) (load bias 0x1000)
+    e7fc2000-e7fd2fff r--         0     11000  /vendor/lib/android.frameworks.sensorservice@1.0.so (BuildId: ffb08102fe39bb456baefa4b79383967) (load bias 0x1000)
+    e7fd3000-e7fe4fff r-x     10000     12000  /vendor/lib/android.frameworks.sensorservice@1.0.so (BuildId: ffb08102fe39bb456baefa4b79383967) (load bias 0x1000)
+    e7fe5000-e7fe7fff r--     21000      3000  /vendor/lib/android.frameworks.sensorservice@1.0.so (BuildId: ffb08102fe39bb456baefa4b79383967) (load bias 0x1000)
+    e7fe8000-e7fe8fff rw-     23000      1000  /vendor/lib/android.frameworks.sensorservice@1.0.so (BuildId: ffb08102fe39bb456baefa4b79383967) (load bias 0x1000)
+    e8002000-e8002fff r--         0      1000  /vendor/lib/hw/camera.unihal.default.so (BuildId: 7527efa4f11cc6117630a5201faa8636) (load bias 0x1000)
+    e8003000-e8003fff r-x         0      1000  /vendor/lib/hw/camera.unihal.default.so (BuildId: 7527efa4f11cc6117630a5201faa8636) (load bias 0x1000)
+    e8004000-e8004fff r--         0      1000  /vendor/lib/hw/camera.unihal.default.so (BuildId: 7527efa4f11cc6117630a5201faa8636) (load bias 0x1000)
+    e8073000-e8074fff r--         0      2000  /vendor/lib/unihal_uniplugin@1.0.so (BuildId: e7793b60ed519fb29400160c92ad7327) (load bias 0x1000)
+    e8075000-e8076fff r-x      1000      2000  /vendor/lib/unihal_uniplugin@1.0.so (BuildId: e7793b60ed519fb29400160c92ad7327) (load bias 0x1000)
+    e8077000-e8077fff r--      2000      1000  /vendor/lib/unihal_uniplugin@1.0.so (BuildId: e7793b60ed519fb29400160c92ad7327) (load bias 0x1000)
+    e8078000-e8078fff rw-      2000      1000  /vendor/lib/unihal_uniplugin@1.0.so (BuildId: e7793b60ed519fb29400160c92ad7327) (load bias 0x1000)
+    e80c0000-e80fffff rw-         0     40000  [anon:scudo:primary]
+    e8200000-e833ffff rw-         0    140000  [anon:scudo:primary]
+    e836b000-e836cfff r--         0      2000  /system/lib/libnetd_client.so (BuildId: 4cb685c7b7fb6654d37c3ee601aab1b3) (load bias 0x1000)
+    e836d000-e836dfff ---         0      1000
+    e836e000-e8371fff r-x      2000      4000  /system/lib/libnetd_client.so (BuildId: 4cb685c7b7fb6654d37c3ee601aab1b3) (load bias 0x1000)
+    e8372000-e8372fff r--      5000      1000  /system/lib/libnetd_client.so (BuildId: 4cb685c7b7fb6654d37c3ee601aab1b3) (load bias 0x1000)
+    e8373000-e8373fff rw-      5000      1000  /system/lib/libnetd_client.so (BuildId: 4cb685c7b7fb6654d37c3ee601aab1b3) (load bias 0x1000)
+    e83b2000-e8415fff rw-         0     64000  [anon:linker_alloc]
+    e8416000-e841efff r--         0      9000  /vendor/lib/android.hardware.camera.provider@2.5.so (BuildId: de38fbb99dc1bf1c5fd9ec9e6fccea04) (load bias 0x1000)
+    e841f000-e8424fff r-x      8000      6000  /vendor/lib/android.hardware.camera.provider@2.5.so (BuildId: de38fbb99dc1bf1c5fd9ec9e6fccea04) (load bias 0x1000)
+    e8425000-e8426fff r--      d000      2000  /vendor/lib/android.hardware.camera.provider@2.5.so (BuildId: de38fbb99dc1bf1c5fd9ec9e6fccea04) (load bias 0x1000)
+    e8427000-e8427fff rw-      e000      1000  /vendor/lib/android.hardware.camera.provider@2.5.so (BuildId: de38fbb99dc1bf1c5fd9ec9e6fccea04) (load bias 0x1000)
+    e8442000-e8455fff r--         0     14000  /apex/com.android.vndk.v31/lib/libprocessgroup.so (BuildId: ce62d6fd58ccb79024e1c28b9eec09ed) (load bias 0x1000)
+    e8456000-e847afff r-x     13000     25000  /apex/com.android.vndk.v31/lib/libprocessgroup.so (BuildId: ce62d6fd58ccb79024e1c28b9eec09ed) (load bias 0x1000)
+    e847b000-e847bfff r--     37000      1000  /apex/com.android.vndk.v31/lib/libprocessgroup.so (BuildId: ce62d6fd58ccb79024e1c28b9eec09ed) (load bias 0x1000)
+    e847c000-e847cfff rw-     37000      1000  /apex/com.android.vndk.v31/lib/libprocessgroup.so (BuildId: ce62d6fd58ccb79024e1c28b9eec09ed) (load bias 0x1000)
+    e848a000-e848dfff r--         0      4000  /apex/com.android.vndk.v31/lib/libcamera_metadata.so (BuildId: 222a8223c0efab2e0ed083c008ad191a) (load bias 0x1000)
+    e848e000-e8492fff r-x      3000      5000  /apex/com.android.vndk.v31/lib/libcamera_metadata.so (BuildId: 222a8223c0efab2e0ed083c008ad191a) (load bias 0x1000)
+    e8493000-e8494fff r--      7000      2000  /apex/com.android.vndk.v31/lib/libcamera_metadata.so (BuildId: 222a8223c0efab2e0ed083c008ad191a) (load bias 0x1000)
+    e8495000-e8495fff rw-      8000      1000  /apex/com.android.vndk.v31/lib/libcamera_metadata.so (BuildId: 222a8223c0efab2e0ed083c008ad191a) (load bias 0x1000)
+    e84ec000-e84f1fff r--         0      6000  /apex/com.android.vndk.v31/lib/libgralloctypes.so (BuildId: f1b5787ad5ebfd1cdd1456b20621891d) (load bias 0x1000)
+    e84f2000-e84f8fff r-x      5000      7000  /apex/com.android.vndk.v31/lib/libgralloctypes.so (BuildId: f1b5787ad5ebfd1cdd1456b20621891d) (load bias 0x1000)
+    e84f9000-e84f9fff r--      b000      1000  /apex/com.android.vndk.v31/lib/libgralloctypes.so (BuildId: f1b5787ad5ebfd1cdd1456b20621891d) (load bias 0x1000)
+    e84fa000-e84fafff rw-      b000      1000  /apex/com.android.vndk.v31/lib/libgralloctypes.so (BuildId: f1b5787ad5ebfd1cdd1456b20621891d) (load bias 0x1000)
+    e84fb000-e84fbfff rw-         0      1000  [anon:.bss]
+    e852c000-e852cfff r--         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.1.so (BuildId: fe6c1dc151bddb7060f4a75fffe6406a) (load bias 0x1000)
+    e852d000-e852dfff r-x         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.1.so (BuildId: fe6c1dc151bddb7060f4a75fffe6406a) (load bias 0x1000)
+    e852e000-e852efff r--         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.1.so (BuildId: fe6c1dc151bddb7060f4a75fffe6406a) (load bias 0x1000)
+    e8562000-e8566fff r--         0      5000  /apex/com.android.vndk.v31/lib/libcutils.so (BuildId: cd5085aa1154ee8116ee949dccc0d391) (load bias 0x1000)
+    e8567000-e856cfff r-x      4000      6000  /apex/com.android.vndk.v31/lib/libcutils.so (BuildId: cd5085aa1154ee8116ee949dccc0d391) (load bias 0x1000)
+    e856d000-e856ffff r--      9000      3000  /apex/com.android.vndk.v31/lib/libcutils.so (BuildId: cd5085aa1154ee8116ee949dccc0d391) (load bias 0x1000)
+    e8570000-e8570fff rw-      b000      1000  /apex/com.android.vndk.v31/lib/libcutils.so (BuildId: cd5085aa1154ee8116ee949dccc0d391) (load bias 0x1000)
+    e8586000-e85b8fff r--         0     33000  /apex/com.android.vndk.v31/lib/libc++.so (BuildId: 9269734603b2809fe2849fcd2abf689c) (load bias 0x1000)
+    e85b9000-e85f7fff r-x     32000     3f000  /apex/com.android.vndk.v31/lib/libc++.so (BuildId: 9269734603b2809fe2849fcd2abf689c) (load bias 0x1000)
+    e85f8000-e85fbfff r--     70000      4000  /apex/com.android.vndk.v31/lib/libc++.so (BuildId: 9269734603b2809fe2849fcd2abf689c) (load bias 0x1000)
+    e85fc000-e85fcfff rw-     73000      1000  /apex/com.android.vndk.v31/lib/libc++.so (BuildId: 9269734603b2809fe2849fcd2abf689c) (load bias 0x1000)
+    e85fd000-e85fdfff rw-         0      1000  [anon:.bss]
+    e8608000-e8630fff r--         0     29000  /apex/com.android.runtime/lib/bionic/libc.so (BuildId: b764ffbd25edffd197813357100d2d70) (load bias 0x1000)
+    e8631000-e8693fff r-x     28000     63000  /apex/com.android.runtime/lib/bionic/libc.so (BuildId: b764ffbd25edffd197813357100d2d70) (load bias 0x1000)
+    e8694000-e8696fff r--     8a000      3000  /apex/com.android.runtime/lib/bionic/libc.so (BuildId: b764ffbd25edffd197813357100d2d70) (load bias 0x1000)
+    e8697000-e8698fff rw-     8c000      2000  /apex/com.android.runtime/lib/bionic/libc.so (BuildId: b764ffbd25edffd197813357100d2d70) (load bias 0x1000)
+    e8699000-e869cfff rw-         0      4000  [anon:.bss]
+    e869d000-e869dfff r--         0      1000  [anon:.bss]
+    e869e000-e8bbafff rw-         0    51d000  [anon:.bss]
+    e8bd8000-e8becfff r--         0     15000  /vendor/lib/camera.device@3.5-impl.so (BuildId: 2e5d334c707a935492e212ba6b978ff9) (load bias 0x1000)
+    e8bed000-e8bf9fff r-x     14000      d000  /vendor/lib/camera.device@3.5-impl.so (BuildId: 2e5d334c707a935492e212ba6b978ff9) (load bias 0x1000)
+    e8bfa000-e8bfbfff r--     20000      2000  /vendor/lib/camera.device@3.5-impl.so (BuildId: 2e5d334c707a935492e212ba6b978ff9) (load bias 0x1000)
+    e8bfc000-e8bfcfff rw-     21000      1000  /vendor/lib/camera.device@3.5-impl.so (BuildId: 2e5d334c707a935492e212ba6b978ff9) (load bias 0x1000)
+    e8c10000-e8c1ffff r--         0     10000  /vendor/lib/android.hardware.camera.device@3.2.so (BuildId: fe29e8c1059fc6b61ca1343eb991e7d3) (load bias 0x1000)
+    e8c20000-e8c2ffff r-x      f000     10000  /vendor/lib/android.hardware.camera.device@3.2.so (BuildId: fe29e8c1059fc6b61ca1343eb991e7d3) (load bias 0x1000)
+    e8c30000-e8c32fff r--     1e000      3000  /vendor/lib/android.hardware.camera.device@3.2.so (BuildId: fe29e8c1059fc6b61ca1343eb991e7d3) (load bias 0x1000)
+    e8c33000-e8c33fff rw-     20000      1000  /vendor/lib/android.hardware.camera.device@3.2.so (BuildId: fe29e8c1059fc6b61ca1343eb991e7d3) (load bias 0x1000)
+    e8c47000-e8c6efff r--         0     28000  /system/lib/libbinder.so (BuildId: a922882aa0f176bda7fa69049a9a75a1) (load bias 0x1000)
+    e8c6f000-e8ca0fff r-x     27000     32000  /system/lib/libbinder.so (BuildId: a922882aa0f176bda7fa69049a9a75a1) (load bias 0x1000)
+    e8ca1000-e8ca8fff r--     58000      8000  /system/lib/libbinder.so (BuildId: a922882aa0f176bda7fa69049a9a75a1) (load bias 0x1000)
+    e8ca9000-e8ca9fff rw-     5f000      1000  /system/lib/libbinder.so (BuildId: a922882aa0f176bda7fa69049a9a75a1) (load bias 0x1000)
+    e8ceb000-e8ceefff r--         0      4000  /vendor/lib/camera.device@3.3-impl.so (BuildId: bfe228afa494c651190a781cce3e4709) (load bias 0x1000)
+    e8cef000-e8cf0fff r-x      3000      2000  /vendor/lib/camera.device@3.3-impl.so (BuildId: bfe228afa494c651190a781cce3e4709) (load bias 0x1000)
+    e8cf1000-e8cf2fff r--      4000      2000  /vendor/lib/camera.device@3.3-impl.so (BuildId: bfe228afa494c651190a781cce3e4709) (load bias 0x1000)
+    e8d31000-e8d31fff r--         0      1000  /apex/com.android.vndk.v31/lib/libfmq.so (BuildId: 081acf36e65350ac345d196fea37d6b2) (load bias 0x1000)
+    e8d32000-e8d34fff r-x         0      3000  /apex/com.android.vndk.v31/lib/libfmq.so (BuildId: 081acf36e65350ac345d196fea37d6b2) (load bias 0x1000)
+    e8d35000-e8d35fff r--      2000      1000  /apex/com.android.vndk.v31/lib/libfmq.so (BuildId: 081acf36e65350ac345d196fea37d6b2) (load bias 0x1000)
+    e8d40000-e8d54fff r--         0     15000  /vendor/lib/android.hardware.camera.device@3.6.so (BuildId: 63e7ed650e7af51b782fa3f2bfc94317) (load bias 0x1000)
+    e8d55000-e8d64fff r-x     14000     10000  /vendor/lib/android.hardware.camera.device@3.6.so (BuildId: 63e7ed650e7af51b782fa3f2bfc94317) (load bias 0x1000)
+    e8d65000-e8d68fff r--     23000      4000  /vendor/lib/android.hardware.camera.device@3.6.so (BuildId: 63e7ed650e7af51b782fa3f2bfc94317) (load bias 0x1000)
+    e8d69000-e8d69fff rw-     26000      1000  /vendor/lib/android.hardware.camera.device@3.6.so (BuildId: 63e7ed650e7af51b782fa3f2bfc94317) (load bias 0x1000)
+    e8d87000-e8db9fff r--         0     33000  /system/lib/libc++.so (BuildId: 3fa832c317b4e924cf0d0a5779adb44a) (load bias 0x1000)
+    e8dba000-e8df8fff r-x     32000     3f000  /system/lib/libc++.so (BuildId: 3fa832c317b4e924cf0d0a5779adb44a) (load bias 0x1000)
+    e8df9000-e8dfcfff r--     70000      4000  /system/lib/libc++.so (BuildId: 3fa832c317b4e924cf0d0a5779adb44a) (load bias 0x1000)
+    e8dfd000-e8dfdfff rw-     73000      1000  /system/lib/libc++.so (BuildId: 3fa832c317b4e924cf0d0a5779adb44a) (load bias 0x1000)
+    e8dfe000-e8dfefff rw-         0      1000  [anon:.bss]
+    e8e01000-e8e14fff r--         0     14000  /system/lib/libprocessgroup.so (BuildId: 98e61d0acba873048c4ef46a2991d40d) (load bias 0x1000)
+    e8e15000-e8e39fff r-x     13000     25000  /system/lib/libprocessgroup.so (BuildId: 98e61d0acba873048c4ef46a2991d40d) (load bias 0x1000)
+    e8e3a000-e8e3bfff r--     37000      2000  /system/lib/libprocessgroup.so (BuildId: 98e61d0acba873048c4ef46a2991d40d) (load bias 0x1000)
+    e8e3c000-e8e3cfff rw-     38000      1000  /system/lib/libprocessgroup.so (BuildId: 98e61d0acba873048c4ef46a2991d40d) (load bias 0x1000)
+    e8e54000-e8e68fff r--         0     15000  /vendor/lib/android.hardware.camera.device@3.5.so (BuildId: 7ee5807912baa6b221fb4b0e38bbf983) (load bias 0x1000)
+    e8e69000-e8e7afff r-x     14000     12000  /vendor/lib/android.hardware.camera.device@3.5.so (BuildId: 7ee5807912baa6b221fb4b0e38bbf983) (load bias 0x1000)
+    e8e7b000-e8e7dfff r--     25000      3000  /vendor/lib/android.hardware.camera.device@3.5.so (BuildId: 7ee5807912baa6b221fb4b0e38bbf983) (load bias 0x1000)
+    e8e7e000-e8e7efff rw-     27000      1000  /vendor/lib/android.hardware.camera.device@3.5.so (BuildId: 7ee5807912baa6b221fb4b0e38bbf983) (load bias 0x1000)
+    e8e85000-e8eb3fff r--         0     2f000  /apex/com.android.vndk.v31/lib/libhidlbase.so (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5) (load bias 0x1000)
+    e8eb4000-e8ef4fff r-x     2e000     41000  /apex/com.android.vndk.v31/lib/libhidlbase.so (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5) (load bias 0x1000)
+    e8ef5000-e8efafff r--     6e000      6000  /apex/com.android.vndk.v31/lib/libhidlbase.so (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5) (load bias 0x1000)
+    e8efb000-e8efbfff rw-     73000      1000  /apex/com.android.vndk.v31/lib/libhidlbase.so (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5) (load bias 0x1000)
+    e8f11000-e8f1cfff r--         0      c000  /apex/com.android.vndk.v31/lib/libbase.so (BuildId: c2271ffb471b6b84dd54407a4435f5a8) (load bias 0x1000)
+    e8f1d000-e8f39fff r-x      b000     1d000  /apex/com.android.vndk.v31/lib/libbase.so (BuildId: c2271ffb471b6b84dd54407a4435f5a8) (load bias 0x1000)
+    e8f3a000-e8f3afff r--     27000      1000  /apex/com.android.vndk.v31/lib/libbase.so (BuildId: c2271ffb471b6b84dd54407a4435f5a8) (load bias 0x1000)
+    e8f3b000-e8f3bfff rw-     27000      1000  /apex/com.android.vndk.v31/lib/libbase.so (BuildId: c2271ffb471b6b84dd54407a4435f5a8) (load bias 0x1000)
+    e8f40000-e8f4bfff r--         0      c000  /system/lib/libbase.so (BuildId: 3547d94da7b9ae630fbdf5c3065273e8) (load bias 0x1000)
+    e8f4c000-e8f68fff r-x      b000     1d000  /system/lib/libbase.so (BuildId: 3547d94da7b9ae630fbdf5c3065273e8) (load bias 0x1000)
+    e8f69000-e8f69fff r--     27000      1000  /system/lib/libbase.so (BuildId: 3547d94da7b9ae630fbdf5c3065273e8) (load bias 0x1000)
+    e8f6a000-e8f6afff rw-     27000      1000  /system/lib/libbase.so (BuildId: 3547d94da7b9ae630fbdf5c3065273e8) (load bias 0x1000)
+    e8fa1000-e8fa1fff r--         0      1000  /system/lib/libandroid_runtime_lazy.so (BuildId: 5711bc078aed0ab14530690e901ca890) (load bias 0x1000)
+    e8fa2000-e8fa2fff r-x         0      1000  /system/lib/libandroid_runtime_lazy.so (BuildId: 5711bc078aed0ab14530690e901ca890) (load bias 0x1000)
+    e8fa3000-e8fa3fff r--         0      1000  /system/lib/libandroid_runtime_lazy.so (BuildId: 5711bc078aed0ab14530690e901ca890) (load bias 0x1000)
+    e8fa4000-e8fa4fff rw-         0      1000  /system/lib/libandroid_runtime_lazy.so (BuildId: 5711bc078aed0ab14530690e901ca890) (load bias 0x1000)
+    e8fe0000-e8fe1fff r--         0      2000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common-V2-ndk_platform.so (BuildId: 2696a119806aba230483bb259013380d) (load bias 0x1000)
+    e8fe2000-e8fe3fff r-x      1000      2000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common-V2-ndk_platform.so (BuildId: 2696a119806aba230483bb259013380d) (load bias 0x1000)
+    e8fe4000-e8fe4fff r--      2000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common-V2-ndk_platform.so (BuildId: 2696a119806aba230483bb259013380d) (load bias 0x1000)
+    e8fe5000-e8fe5fff rw-      2000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common-V2-ndk_platform.so (BuildId: 2696a119806aba230483bb259013380d) (load bias 0x1000)
+    e901b000-e9021fff r--         0      7000  /apex/com.android.vndk.v31/lib/android.hidl.memory.token@1.0.so (BuildId: 4d159e0dc344fa801086ab21a7a50f38) (load bias 0x1000)
+    e9022000-e9026fff r-x      6000      5000  /apex/com.android.vndk.v31/lib/android.hidl.memory.token@1.0.so (BuildId: 4d159e0dc344fa801086ab21a7a50f38) (load bias 0x1000)
+    e9027000-e9028fff r--      a000      2000  /apex/com.android.vndk.v31/lib/android.hidl.memory.token@1.0.so (BuildId: 4d159e0dc344fa801086ab21a7a50f38) (load bias 0x1000)
+    e9029000-e9029fff rw-      b000      1000  /apex/com.android.vndk.v31/lib/android.hidl.memory.token@1.0.so (BuildId: 4d159e0dc344fa801086ab21a7a50f38) (load bias 0x1000)
+    e9045000-e9062fff r--         0     1e000  /vendor/lib/vendor.samsung.hardware.camera.device@5.0.so (BuildId: ac0d0118db9d8b0b5e1e9d3cf5c932cb) (load bias 0x1000)
+    e9063000-e9078fff r-x     1d000     16000  /vendor/lib/vendor.samsung.hardware.camera.device@5.0.so (BuildId: ac0d0118db9d8b0b5e1e9d3cf5c932cb) (load bias 0x1000)
+    e9079000-e907cfff r--     32000      4000  /vendor/lib/vendor.samsung.hardware.camera.device@5.0.so (BuildId: ac0d0118db9d8b0b5e1e9d3cf5c932cb) (load bias 0x1000)
+    e907d000-e907dfff rw-     35000      1000  /vendor/lib/vendor.samsung.hardware.camera.device@5.0.so (BuildId: ac0d0118db9d8b0b5e1e9d3cf5c932cb) (load bias 0x1000)
+    e9087000-e9087fff r--         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.0.so (BuildId: b72217b6ef1130517e637ccd580b2c4f) (load bias 0x1000)
+    e9088000-e9088fff r-x         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.0.so (BuildId: b72217b6ef1130517e637ccd580b2c4f) (load bias 0x1000)
+    e9089000-e9089fff r--         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.0.so (BuildId: b72217b6ef1130517e637ccd580b2c4f) (load bias 0x1000)
+    e90c0000-e90d4fff r--         0     15000  /vendor/lib/android.hardware.camera.device@1.0.so (BuildId: c2db89f3bfb1f4f0e1b73107a8e001e4) (load bias 0x1000)
+    e90d5000-e90ecfff r-x     14000     18000  /vendor/lib/android.hardware.camera.device@1.0.so (BuildId: c2db89f3bfb1f4f0e1b73107a8e001e4) (load bias 0x1000)
+    e90ed000-e90effff r--     2b000      3000  /vendor/lib/android.hardware.camera.device@1.0.so (BuildId: c2db89f3bfb1f4f0e1b73107a8e001e4) (load bias 0x1000)
+    e90f0000-e90f0fff rw-     2d000      1000  /vendor/lib/android.hardware.camera.device@1.0.so (BuildId: c2db89f3bfb1f4f0e1b73107a8e001e4) (load bias 0x1000)
+    e912e000-e9134fff r--         0      7000  /vendor/lib/android.hidl.allocator@1.0.so (BuildId: 9d76cb5952d195e1eb7a4b9d0a9a9f1e) (load bias 0x1000)
+    e9135000-e913afff r-x      6000      6000  /vendor/lib/android.hidl.allocator@1.0.so (BuildId: 9d76cb5952d195e1eb7a4b9d0a9a9f1e) (load bias 0x1000)
+    e913b000-e913cfff r--      b000      2000  /vendor/lib/android.hidl.allocator@1.0.so (BuildId: 9d76cb5952d195e1eb7a4b9d0a9a9f1e) (load bias 0x1000)
+    e913d000-e913dfff rw-      c000      1000  /vendor/lib/android.hidl.allocator@1.0.so (BuildId: 9d76cb5952d195e1eb7a4b9d0a9a9f1e) (load bias 0x1000)
+    e914b000-e9170fff r--         0     26000  /apex/com.android.vndk.v31/lib/libbinder.so (BuildId: 7d8481873800d3b5ebbd59ce56c74ade) (load bias 0x1000)
+    e9171000-e919ffff r-x     25000     2f000  /apex/com.android.vndk.v31/lib/libbinder.so (BuildId: 7d8481873800d3b5ebbd59ce56c74ade) (load bias 0x1000)
+    e91a0000-e91a7fff r--     53000      8000  /apex/com.android.vndk.v31/lib/libbinder.so (BuildId: 7d8481873800d3b5ebbd59ce56c74ade) (load bias 0x1000)
+    e91a8000-e91a8fff rw-     5a000      1000  /apex/com.android.vndk.v31/lib/libbinder.so (BuildId: 7d8481873800d3b5ebbd59ce56c74ade) (load bias 0x1000)
+    e91ca000-e91e4fff r--         0     1b000  /vendor/lib/vendor.samsung.hardware.camera.device@5.0-impl.so (BuildId: 780f82466ebaa18a2182736df510efec) (load bias 0x1000)
+    e91e5000-e91f9fff r-x     1a000     15000  /vendor/lib/vendor.samsung.hardware.camera.device@5.0-impl.so (BuildId: 780f82466ebaa18a2182736df510efec) (load bias 0x1000)
+    e91fa000-e91fcfff r--     2e000      3000  /vendor/lib/vendor.samsung.hardware.camera.device@5.0-impl.so (BuildId: 780f82466ebaa18a2182736df510efec) (load bias 0x1000)
+    e91fd000-e91fdfff rw-     30000      1000  /vendor/lib/vendor.samsung.hardware.camera.device@5.0-impl.so (BuildId: 780f82466ebaa18a2182736df510efec) (load bias 0x1000)
+    e9220000-e9225fff r--         0      6000  /system/lib/libbinder_ndk.so (BuildId: ba190904a3d9ab50b84c04f756a7b006) (load bias 0x1000)
+    e9226000-e922cfff r-x      5000      7000  /system/lib/libbinder_ndk.so (BuildId: ba190904a3d9ab50b84c04f756a7b006) (load bias 0x1000)
+    e922d000-e922efff r--      b000      2000  /system/lib/libbinder_ndk.so (BuildId: ba190904a3d9ab50b84c04f756a7b006) (load bias 0x1000)
+    e922f000-e922ffff rw-      c000      1000  /system/lib/libbinder_ndk.so (BuildId: ba190904a3d9ab50b84c04f756a7b006) (load bias 0x1000)
+    e9245000-e924dfff r--         0      9000  /apex/com.android.runtime/lib/bionic/libm.so (BuildId: 472ab5cba2223997f46fd7548a6bd73d) (load bias 0x1000)
+    e924e000-e9262fff r-x      8000     15000  /apex/com.android.runtime/lib/bionic/libm.so (BuildId: 472ab5cba2223997f46fd7548a6bd73d) (load bias 0x1000)
+    e9263000-e9263fff r--     1c000      1000  /apex/com.android.runtime/lib/bionic/libm.so (BuildId: 472ab5cba2223997f46fd7548a6bd73d) (load bias 0x1000)
+    e9264000-e9264fff rw-     1c000      1000  /apex/com.android.runtime/lib/bionic/libm.so (BuildId: 472ab5cba2223997f46fd7548a6bd73d) (load bias 0x1000)
+    e9280000-e928ffff r--         0     10000  /vendor/lib/camera.device@3.4-impl.so (BuildId: ebed83ce783e5761c9b173141de5ac7d) (load bias 0x1000)
+    e9290000-e929dfff r-x      f000      e000  /vendor/lib/camera.device@3.4-impl.so (BuildId: ebed83ce783e5761c9b173141de5ac7d) (load bias 0x1000)
+    e929e000-e929ffff r--     1c000      2000  /vendor/lib/camera.device@3.4-impl.so (BuildId: ebed83ce783e5761c9b173141de5ac7d) (load bias 0x1000)
+    e92a0000-e92a0fff rw-     1d000      1000  /vendor/lib/camera.device@3.4-impl.so (BuildId: ebed83ce783e5761c9b173141de5ac7d) (load bias 0x1000)
+    e92d5000-e92d9fff r--         0      5000  /system/lib/libcutils.so (BuildId: f49705d53249a1c405d71827e76d601c) (load bias 0x1000)
+    e92da000-e92e0fff r-x      4000      7000  /system/lib/libcutils.so (BuildId: f49705d53249a1c405d71827e76d601c) (load bias 0x1000)
+    e92e1000-e92e2fff r--      a000      2000  /system/lib/libcutils.so (BuildId: f49705d53249a1c405d71827e76d601c) (load bias 0x1000)
+    e92e3000-e92e3fff rw-      b000      1000  /system/lib/libcutils.so (BuildId: f49705d53249a1c405d71827e76d601c) (load bias 0x1000)
+    e931a000-e932cfff r--         0     13000  /vendor/lib/camera.device@1.0-impl.so (BuildId: 3ea5e23117c4d84d320d907c160eeff9) (load bias 0x1000)
+    e932d000-e933afff r-x     12000      e000  /vendor/lib/camera.device@1.0-impl.so (BuildId: 3ea5e23117c4d84d320d907c160eeff9) (load bias 0x1000)
+    e933b000-e933cfff r--     1f000      2000  /vendor/lib/camera.device@1.0-impl.so (BuildId: 3ea5e23117c4d84d320d907c160eeff9) (load bias 0x1000)
+    e933d000-e933dfff rw-     20000      1000  /vendor/lib/camera.device@1.0-impl.so (BuildId: 3ea5e23117c4d84d320d907c160eeff9) (load bias 0x1000)
+    e9343000-e9343fff r--         0      1000  /vendor/lib/android.hardware.camera.common@1.0.so (BuildId: 1673b77581e9fdeb953dafbfab75f533) (load bias 0x1000)
+    e9344000-e9344fff r-x         0      1000  /vendor/lib/android.hardware.camera.common@1.0.so (BuildId: 1673b77581e9fdeb953dafbfab75f533) (load bias 0x1000)
+    e9345000-e9345fff r--         0      1000  /vendor/lib/android.hardware.camera.common@1.0.so (BuildId: 1673b77581e9fdeb953dafbfab75f533) (load bias 0x1000)
+    e938c000-e9394fff r--         0      9000  /vendor/lib/android.hardware.camera.device@3.3.so (BuildId: e61e600e8b6814d22c9d69fbd291e186) (load bias 0x1000)
+    e9395000-e939bfff r-x      8000      7000  /vendor/lib/android.hardware.camera.device@3.3.so (BuildId: e61e600e8b6814d22c9d69fbd291e186) (load bias 0x1000)
+    e939c000-e939cfff r--      e000      1000  /vendor/lib/android.hardware.camera.device@3.3.so (BuildId: e61e600e8b6814d22c9d69fbd291e186) (load bias 0x1000)
+    e939d000-e939dfff rw-      e000      1000  /vendor/lib/android.hardware.camera.device@3.3.so (BuildId: e61e600e8b6814d22c9d69fbd291e186) (load bias 0x1000)
+    e93d0000-e93dafff r--         0      b000  /vendor/lib/vendor.samsung.hardware.camera.provider@4.0.so (BuildId: 290563180ae0f66d7ef8adfd75ee05fd) (load bias 0x1000)
+    e93db000-e93e1fff r-x      a000      7000  /vendor/lib/vendor.samsung.hardware.camera.provider@4.0.so (BuildId: 290563180ae0f66d7ef8adfd75ee05fd) (load bias 0x1000)
+    e93e2000-e93e4fff r--     10000      3000  /vendor/lib/vendor.samsung.hardware.camera.provider@4.0.so (BuildId: 290563180ae0f66d7ef8adfd75ee05fd) (load bias 0x1000)
+    e93e5000-e93e5fff rw-     12000      1000  /vendor/lib/vendor.samsung.hardware.camera.provider@4.0.so (BuildId: 290563180ae0f66d7ef8adfd75ee05fd) (load bias 0x1000)
+    e942b000-e942bfff r--         0      1000  /apex/com.android.runtime/lib/bionic/libdl.so (BuildId: 63546a18da41b6c5e841b99b30ec4228) (load bias 0x1000)
+    e942c000-e942cfff r-x         0      1000  /apex/com.android.runtime/lib/bionic/libdl.so (BuildId: 63546a18da41b6c5e841b99b30ec4228) (load bias 0x1000)
+    e942d000-e942dfff r--         0      1000  /apex/com.android.runtime/lib/bionic/libdl.so (BuildId: 63546a18da41b6c5e841b99b30ec4228) (load bias 0x1000)
+    e942e000-e942efff ---         0      1000
+    e942f000-e942ffff r--         0      1000  [anon:.bss]
+    e9465000-e9465fff r--         0      1000  /system/lib/libcgrouprc.so (BuildId: d817d4194366dd20322f705c40bcd322) (load bias 0x1000)
+    e9466000-e9467fff r-x         0      2000  /system/lib/libcgrouprc.so (BuildId: d817d4194366dd20322f705c40bcd322) (load bias 0x1000)
+    e9468000-e9468fff r--      1000      1000  /system/lib/libcgrouprc.so (BuildId: d817d4194366dd20322f705c40bcd322) (load bias 0x1000)
+    e9469000-e9469fff rw-      1000      1000  /system/lib/libcgrouprc.so (BuildId: d817d4194366dd20322f705c40bcd322) (load bias 0x1000)
+    e9492000-e94a5fff r--         0     14000  /vendor/lib/vendor.samsung.hardware.camera.provider@4.0-legacy.so (BuildId: 04a4a483371226edda9170024f44d9d8) (load bias 0x1000)
+    e94a6000-e94b8fff r-x     13000     13000  /vendor/lib/vendor.samsung.hardware.camera.provider@4.0-legacy.so (BuildId: 04a4a483371226edda9170024f44d9d8) (load bias 0x1000)
+    e94b9000-e94bafff r--     25000      2000  /vendor/lib/vendor.samsung.hardware.camera.provider@4.0-legacy.so (BuildId: 04a4a483371226edda9170024f44d9d8) (load bias 0x1000)
+    e94bb000-e94bbfff rw-     26000      1000  /vendor/lib/vendor.samsung.hardware.camera.provider@4.0-legacy.so (BuildId: 04a4a483371226edda9170024f44d9d8) (load bias 0x1000)
+    e94e1000-e94e1fff r--         0      1000  /system/lib/libvndksupport.so (BuildId: eaf42f51aacaeb07eed2148794ac77bf) (load bias 0x1000)
+    e94e2000-e94e2fff r-x         0      1000  /system/lib/libvndksupport.so (BuildId: eaf42f51aacaeb07eed2148794ac77bf) (load bias 0x1000)
+    e94e3000-e94e3fff r--         0      1000  /system/lib/libvndksupport.so (BuildId: eaf42f51aacaeb07eed2148794ac77bf) (load bias 0x1000)
+    e94e4000-e94e4fff rw-         0      1000  /system/lib/libvndksupport.so (BuildId: eaf42f51aacaeb07eed2148794ac77bf) (load bias 0x1000)
+    e9527000-e952ffff r--         0      9000  /system/lib/libutils.so (BuildId: 2eff1d786cf119f941ad176a82ffbf0a) (load bias 0x1000)
+    e9530000-e9539fff r-x      8000      a000  /system/lib/libutils.so (BuildId: 2eff1d786cf119f941ad176a82ffbf0a) (load bias 0x1000)
+    e953a000-e953afff r--     11000      1000  /system/lib/libutils.so (BuildId: 2eff1d786cf119f941ad176a82ffbf0a) (load bias 0x1000)
+    e953b000-e953bfff rw-     11000      1000  /system/lib/libutils.so (BuildId: 2eff1d786cf119f941ad176a82ffbf0a) (load bias 0x1000)
+    e9563000-e9563fff r--         0      1000  /apex/com.android.vndk.v31/lib/libhardware.so (BuildId: f9806605d964f0d5390e87aafa9ec3a2) (load bias 0x1000)
+    e9564000-e9564fff r-x         0      1000  /apex/com.android.vndk.v31/lib/libhardware.so (BuildId: f9806605d964f0d5390e87aafa9ec3a2) (load bias 0x1000)
+    e9565000-e9565fff r--         0      1000  /apex/com.android.vndk.v31/lib/libhardware.so (BuildId: f9806605d964f0d5390e87aafa9ec3a2) (load bias 0x1000)
+    e959a000-e95a0fff r--         0      7000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@2.0.so (BuildId: c3d72ca1dbd14c94b1f1164999583362) (load bias 0x1000)
+    e95a1000-e95a6fff r-x      6000      6000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@2.0.so (BuildId: c3d72ca1dbd14c94b1f1164999583362) (load bias 0x1000)
+    e95a7000-e95a8fff r--      b000      2000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@2.0.so (BuildId: c3d72ca1dbd14c94b1f1164999583362) (load bias 0x1000)
+    e95a9000-e95a9fff rw-      c000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.allocator@2.0.so (BuildId: c3d72ca1dbd14c94b1f1164999583362) (load bias 0x1000)
+    e95e4000-e95e6fff r--         0      3000  /system/lib/liblog.so (BuildId: 6acd67b8d424d657bdad02f3b8aeb521) (load bias 0x1000)
+    e95e7000-e95eefff r-x      2000      8000  /system/lib/liblog.so (BuildId: 6acd67b8d424d657bdad02f3b8aeb521) (load bias 0x1000)
+    e95ef000-e95effff r--      9000      1000  /system/lib/liblog.so (BuildId: 6acd67b8d424d657bdad02f3b8aeb521) (load bias 0x1000)
+    e95f0000-e95f0fff rw-      9000      1000  /system/lib/liblog.so (BuildId: 6acd67b8d424d657bdad02f3b8aeb521) (load bias 0x1000)
+    e9621000-e9621fff r--         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.common-V2-ndk_platform.so (BuildId: ff1e31e052b1aed6b1a3b1a39f33233a) (load bias 0x1000)
+    e9622000-e9623fff r-x         0      2000  /apex/com.android.vndk.v31/lib/android.hardware.common-V2-ndk_platform.so (BuildId: ff1e31e052b1aed6b1a3b1a39f33233a) (load bias 0x1000)
+    e9624000-e9624fff r--      1000      1000  /apex/com.android.vndk.v31/lib/android.hardware.common-V2-ndk_platform.so (BuildId: ff1e31e052b1aed6b1a3b1a39f33233a) (load bias 0x1000)
+    e9625000-e9625fff rw-      1000      1000  /apex/com.android.vndk.v31/lib/android.hardware.common-V2-ndk_platform.so (BuildId: ff1e31e052b1aed6b1a3b1a39f33233a) (load bias 0x1000)
+    e9627000-e9656fff r--         0     30000  /dev/__properties__/u:object_r:use_memfd_prop:s0
+    e9657000-e9662fff r--         0      c000  /vendor/lib/android.hardware.camera.provider@2.4.so (BuildId: 617f537b63ce87ab7b2a9ec4a31ea3e3) (load bias 0x1000)
+    e9663000-e966efff r-x      b000      c000  /vendor/lib/android.hardware.camera.provider@2.4.so (BuildId: 617f537b63ce87ab7b2a9ec4a31ea3e3) (load bias 0x1000)
+    e966f000-e9670fff r--     16000      2000  /vendor/lib/android.hardware.camera.provider@2.4.so (BuildId: 617f537b63ce87ab7b2a9ec4a31ea3e3) (load bias 0x1000)
+    e9671000-e9671fff rw-     17000      1000  /vendor/lib/android.hardware.camera.provider@2.4.so (BuildId: 617f537b63ce87ab7b2a9ec4a31ea3e3) (load bias 0x1000)
+    e9675000-e96a4fff r--         0     30000  /dev/__properties__/u:object_r:vndk_prop:s0
+    e96a5000-e96aefff r--         0      a000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@4.0.so (BuildId: 0ab509a8c4ba62e9325fba673a88a956) (load bias 0x1000)
+    e96af000-e96b9fff r-x      9000      b000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@4.0.so (BuildId: 0ab509a8c4ba62e9325fba673a88a956) (load bias 0x1000)
+    e96ba000-e96bafff r--     13000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@4.0.so (BuildId: 0ab509a8c4ba62e9325fba673a88a956) (load bias 0x1000)
+    e96bb000-e96bbfff rw-     13000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@4.0.so (BuildId: 0ab509a8c4ba62e9325fba673a88a956) (load bias 0x1000)
+    e96be000-e96edfff r--         0     30000  /dev/__properties__/u:object_r:csc_prop:s0
+    e96ee000-e96eefff r--         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.2.so (BuildId: 1563ce55a8657c24f6e7ee82ece8888c) (load bias 0x1000)
+    e96ef000-e96effff r-x         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.2.so (BuildId: 1563ce55a8657c24f6e7ee82ece8888c) (load bias 0x1000)
+    e96f0000-e96f0fff r--         0      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.common@1.2.so (BuildId: 1563ce55a8657c24f6e7ee82ece8888c) (load bias 0x1000)
+    e970e000-e971bfff r--         0      e000  /vendor/lib/android.hardware.camera.device@3.4.so (BuildId: 19bc67d9cbe4324e4cfb81dccf02ed14) (load bias 0x1000)
+    e971c000-e9726fff r-x      d000      b000  /vendor/lib/android.hardware.camera.device@3.4.so (BuildId: 19bc67d9cbe4324e4cfb81dccf02ed14) (load bias 0x1000)
+    e9727000-e9729fff r--     17000      3000  /vendor/lib/android.hardware.camera.device@3.4.so (BuildId: 19bc67d9cbe4324e4cfb81dccf02ed14) (load bias 0x1000)
+    e972a000-e972afff rw-     19000      1000  /vendor/lib/android.hardware.camera.device@3.4.so (BuildId: 19bc67d9cbe4324e4cfb81dccf02ed14) (load bias 0x1000)
+    e972c000-e975bfff r--         0     30000  /dev/__properties__/u:object_r:sec_camera_prop:s0
+    e975c000-e9769fff r--         0      e000  /vendor/lib/android.hardware.camera.provider@2.6.so (BuildId: 6c72a296c2891ef9ac25b03b98a77765) (load bias 0x1000)
+    e976a000-e9774fff r-x      d000      b000  /vendor/lib/android.hardware.camera.provider@2.6.so (BuildId: 6c72a296c2891ef9ac25b03b98a77765) (load bias 0x1000)
+    e9775000-e9776fff r--     17000      2000  /vendor/lib/android.hardware.camera.provider@2.6.so (BuildId: 6c72a296c2891ef9ac25b03b98a77765) (load bias 0x1000)
+    e9777000-e9777fff rw-     18000      1000  /vendor/lib/android.hardware.camera.provider@2.6.so (BuildId: 6c72a296c2891ef9ac25b03b98a77765) (load bias 0x1000)
+    e9795000-e979efff r--         0      a000  /apex/com.android.vndk.v31/lib/android.hidl.memory@1.0.so (BuildId: 103536444c111e54c4e983ccad43c256) (load bias 0x1000)
+    e979f000-e97a8fff r-x      9000      a000  /apex/com.android.vndk.v31/lib/android.hidl.memory@1.0.so (BuildId: 103536444c111e54c4e983ccad43c256) (load bias 0x1000)
+    e97a9000-e97aafff r--     12000      2000  /apex/com.android.vndk.v31/lib/android.hidl.memory@1.0.so (BuildId: 103536444c111e54c4e983ccad43c256) (load bias 0x1000)
+    e97ab000-e97abfff rw-     13000      1000  /apex/com.android.vndk.v31/lib/android.hidl.memory@1.0.so (BuildId: 103536444c111e54c4e983ccad43c256) (load bias 0x1000)
+    e97ca000-e97cafff rw-         0      1000  [anon:bionic_alloc_small_objects]
+    e97e3000-e97ebfff r--         0      9000  /apex/com.android.vndk.v31/lib/libutils.so (BuildId: 2e879a286399f21136730f00294c4f6a) (load bias 0x1000)
+    e97ec000-e97f5fff r-x      8000      a000  /apex/com.android.vndk.v31/lib/libutils.so (BuildId: 2e879a286399f21136730f00294c4f6a) (load bias 0x1000)
+    e97f6000-e97f6fff r--     11000      1000  /apex/com.android.vndk.v31/lib/libutils.so (BuildId: 2e879a286399f21136730f00294c4f6a) (load bias 0x1000)
+    e97f7000-e97f7fff rw-     11000      1000  /apex/com.android.vndk.v31/lib/libutils.so (BuildId: 2e879a286399f21136730f00294c4f6a) (load bias 0x1000)
+    e9819000-e9824fff r--         0      c000  /apex/com.android.vndk.v31/lib/libexif.so (BuildId: 22b421b838c3b3b74ce36490403b5a2f) (load bias 0x1000)
+    e9825000-e982bfff r-x      b000      7000  /apex/com.android.vndk.v31/lib/libexif.so (BuildId: 22b421b838c3b3b74ce36490403b5a2f) (load bias 0x1000)
+    e982c000-e9831fff r--     11000      6000  /apex/com.android.vndk.v31/lib/libexif.so (BuildId: 22b421b838c3b3b74ce36490403b5a2f) (load bias 0x1000)
+    e9839000-e9868fff r--         0     30000  /dev/__properties__/u:object_r:vendor_camera_prop:s0
+    e9869000-e9870fff r--         0      8000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@2.0.so (BuildId: 2e058cf9aaab3135b277c42edb2ac4fa) (load bias 0x1000)
+    e9871000-e9877fff r-x      7000      7000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@2.0.so (BuildId: 2e058cf9aaab3135b277c42edb2ac4fa) (load bias 0x1000)
+    e9878000-e9879fff r--      d000      2000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@2.0.so (BuildId: 2e058cf9aaab3135b277c42edb2ac4fa) (load bias 0x1000)
+    e987a000-e987afff rw-      e000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@2.0.so (BuildId: 2e058cf9aaab3135b277c42edb2ac4fa) (load bias 0x1000)
+    e9888000-e98b7fff r--         0     30000  /dev/__properties__/u:object_r:hwservicemanager_prop:s0
+    e98b8000-e98bafff r--         0      3000  /apex/com.android.vndk.v31/lib/libhidlmemory.so (BuildId: 48cf79675f47885a448bc9bbbd51f669) (load bias 0x1000)
+    e98bb000-e98bbfff r-x      2000      1000  /apex/com.android.vndk.v31/lib/libhidlmemory.so (BuildId: 48cf79675f47885a448bc9bbbd51f669) (load bias 0x1000)
+    e98bc000-e98bdfff r--      2000      2000  /apex/com.android.vndk.v31/lib/libhidlmemory.so (BuildId: 48cf79675f47885a448bc9bbbd51f669) (load bias 0x1000)
+    e98be000-e98befff rw-      3000      1000  /apex/com.android.vndk.v31/lib/libhidlmemory.so (BuildId: 48cf79675f47885a448bc9bbbd51f669) (load bias 0x1000)
+    e98c7000-e98ddfff r--         0     17000  /vendor/lib/camera.device@3.2-impl.so (BuildId: 87773f4ebbeec86d924c1c09d6dfa21a) (load bias 0x1000)
+    e98de000-e98f2fff r-x     16000     15000  /vendor/lib/camera.device@3.2-impl.so (BuildId: 87773f4ebbeec86d924c1c09d6dfa21a) (load bias 0x1000)
+    e98f3000-e98f4fff r--     2a000      2000  /vendor/lib/camera.device@3.2-impl.so (BuildId: 87773f4ebbeec86d924c1c09d6dfa21a) (load bias 0x1000)
+    e98f5000-e98f5fff rw-     2b000      1000  /vendor/lib/camera.device@3.2-impl.so (BuildId: 87773f4ebbeec86d924c1c09d6dfa21a) (load bias 0x1000)
+    e9909000-e9909fff r--         0      1000  /apex/com.android.runtime/lib/bionic/libdl_android.so (BuildId: 4feb419626be6300efdf3fe134d0e343) (load bias 0x1000)
+    e990a000-e990afff r-x         0      1000  /apex/com.android.runtime/lib/bionic/libdl_android.so (BuildId: 4feb419626be6300efdf3fe134d0e343) (load bias 0x1000)
+    e990b000-e990bfff r--         0      1000  /apex/com.android.runtime/lib/bionic/libdl_android.so (BuildId: 4feb419626be6300efdf3fe134d0e343) (load bias 0x1000)
+    e992b000-e995afff r--         0     30000  /dev/__properties__/u:object_r:exported_default_prop:s0
+    e995b000-e9963fff r--         0      9000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@3.0.so (BuildId: 9507e56e1e5de7206eaa97a371aa7bfc) (load bias 0x1000)
+    e9964000-e996afff r-x      8000      7000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@3.0.so (BuildId: 9507e56e1e5de7206eaa97a371aa7bfc) (load bias 0x1000)
+    e996b000-e996cfff r--      e000      2000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@3.0.so (BuildId: 9507e56e1e5de7206eaa97a371aa7bfc) (load bias 0x1000)
+    e996d000-e996dfff rw-      f000      1000  /apex/com.android.vndk.v31/lib/android.hardware.graphics.mapper@3.0.so (BuildId: 9507e56e1e5de7206eaa97a371aa7bfc) (load bias 0x1000)
+    e9979000-e99a8fff r--         0     30000  /dev/__properties__/u:object_r:build_vendor_prop:s0
+    e99c9000-e99f8fff r--         0     30000  /dev/__properties__/u:object_r:bootloader_prop:s0
+    e99f9000-e99f9fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+    e9a11000-e9a40fff r--         0     30000  /dev/__properties__/u:object_r:vendor_default_prop:s0
+    e9a41000-e9a70fff r--         0     30000  /dev/__properties__/u:object_r:build_prop:s0
+    e9a71000-e9a71fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+    e9a75000-e9a75fff ---         0      1000
+    e9a76000-e9a79fff rw-         0      4000  [anon:thread signal stack]
+    e9a7a000-e9a7afff ---         0      1000
+    e9a7b000-e9a7efff rw-         0      4000  [anon:thread signal stack]
+    e9a7f000-e9a7ffff rw-         0      1000  [anon:bionic_alloc_small_objects]
+    e9a83000-e9a8afff r--         0      8000  [anon:atexit handlers]
+    e9a8b000-e9a8bfff ---         0      1000
+    e9a8c000-e9a8ffff rw-         0      4000  [anon:thread signal stack]
+    e9a90000-e9abffff r--         0     30000  /dev/__properties__/u:object_r:heapprofd_prop:s0
+    e9ac0000-e9b7ffff rw-         0     c0000  [anon:scudo:primary]
+    e9b84000-e9b84fff ---         0      1000
+    e9b85000-e9b88fff rw-         0      4000  [anon:thread signal stack]
+    e9b89000-e9bb8fff r--         0     30000  /dev/__properties__/u:object_r:libc_debug_prop:s0
+    e9bb9000-e9be8fff r--         0     30000  /dev/__properties__/u:object_r:exported_system_prop:s0
+    e9be9000-e9c18fff r--         0     30000  /dev/__properties__/u:object_r:debug_prop:s0
+    e9c19000-e9c48fff r--         0     30000  /dev/__properties__/properties_serial
+    e9c49000-e9c5ffff r--         0     17000  /dev/__properties__/property_info
+    e9c64000-e9c93fff r--         0     30000  /dev/__properties__/u:object_r:log_tag_prop:s0
+    e9c94000-e9cc3fff r--         0     30000  /dev/__properties__/u:object_r:vendor_socket_hook_prop:s0
+    e9cc4000-e9d8bfff r--         0     c8000  [anon:linker_alloc]
+    e9d8c000-e9dbbfff r--         0     30000  /dev/__properties__/u:object_r:vndk_prop:s0
+    e9dbc000-e9dbcfff rw-         0      1000  [anon:bionic_alloc_small_objects]
+    e9dbf000-e9dbffff rw-         0      1000  [anon:bionic_alloc_small_objects]
+    e9dc1000-e9dc5fff rw-         0      5000  [anon:bionic_alloc_small_objects]
+    e9dc9000-e9dcdfff ---         0      5000  [anon:cfi shadow]
+    e9dce000-e9dcefff r--         0      1000  [anon:cfi shadow]
+    e9dcf000-e9dcffff ---         0      1000  [anon:cfi shadow]
+    e9dd0000-e9dd0fff r--         0      1000  [anon:cfi shadow]
+    e9dd3000-e9dd5fff rw-         0      3000  [anon:System property context nodes]
+    e9dd6000-e9dd6fff ---         0      1000
+    e9dd7000-e9dd9fff rw-         0      3000  [anon:stack_and_tls:main]
+    e9dda000-e9ddafff ---         0      1000
+    e9ddb000-e9ddcfff rw-         0      2000  [anon:bionic_alloc_small_objects]
+    e9dde000-e9ddefff rw-         0      1000  /dev/ashmem/MessageQueue_5800_5878 (deleted)
+    e9ddf000-e9ddffff rw-         0      1000  [anon:bionic_alloc_small_objects]
+    e9de0000-e9de0fff rw-         0      1000  /dev/ashmem/MessageQueue_5800_5878 (deleted)
+    e9de1000-e9de1fff rw-         0      1000  [anon:bionic_alloc_small_objects]
+    e9de2000-e9de2fff rw-         0      1000  [anon:bionic_alloc_lob]
+    e9de3000-e9de5fff rw-         0      3000  [anon:bionic_alloc_small_objects]
+    e9de6000-e9e49fff r--         0     64000  [anon:linker_alloc]
+    e9e4a000-e9e4bfff rw-         0      2000  [anon:bionic_alloc_small_objects]
+    e9e4c000-e9e7bfff r--         0     30000  /dev/__properties__/u:object_r:debug_prop:s0
+    e9e7c000-e9eabfff r--         0     30000  /dev/__properties__/u:object_r:build_prop:s0
+    e9eac000-e9eacfff ---         0      1000
+    e9ead000-e9eb4fff rw-         0      8000
+    e9eb5000-e9eb5fff ---         0      1000
+    e9eb6000-e9ee5fff r--         0     30000  /dev/__properties__/properties_serial
+    e9ee6000-e9ee8fff rw-         0      3000  [anon:System property context nodes]
+    e9ee9000-e9efffff r--         0     17000  /dev/__properties__/property_info
+    e9f00000-e9f63fff r--         0     64000  [anon:linker_alloc]
+    e9f64000-e9f65fff rw-         0      2000  [anon:bionic_alloc_small_objects]
+    e9f66000-e9f66fff r--         0      1000  [anon:atexit handlers]
+    e9f67000-e9f67fff ---         0      1000
+    e9f68000-e9f6bfff rw-         0      4000  [anon:thread signal stack]
+    e9f6c000-e9f6cfff rw-         0      1000  [anon:arc4random data]
+    e9f6d000-e9f6dfff rw-         0      1000  /dev/ashmem/MessageQueue_5800_5878 (deleted)
+    e9f6e000-e9f6efff rw-         0      1000  /dev/ashmem/MessageQueue_5800_5878 (deleted)
+    e9f6f000-e9f6ffff rw-         0      1000  [anon:arc4random data]
+    e9f70000-e9f8cfff r--         0     1d000  /apex/com.android.runtime/bin/linker (BuildId: 83eeb62c589a4e27531519ff3a93105d) (load bias 0x1000)
+    e9f8d000-ea033fff r-x     1c000     a7000  /apex/com.android.runtime/bin/linker (BuildId: 83eeb62c589a4e27531519ff3a93105d) (load bias 0x1000)
+    ea034000-ea038fff r--     c2000      5000  /apex/com.android.runtime/bin/linker (BuildId: 83eeb62c589a4e27531519ff3a93105d) (load bias 0x1000)
+    ea039000-ea03afff rw-     c6000      2000  /apex/com.android.runtime/bin/linker (BuildId: 83eeb62c589a4e27531519ff3a93105d) (load bias 0x1000)
+    ea03b000-ea03dfff rw-         0      3000  [anon:.bss]
+    ea03e000-ea03efff r--         0      1000  [anon:.bss]
+    ea03f000-ea044fff rw-         0      6000  [anon:.bss]
+    ff87e000-ff89efff rw-         0     21000  [stack]
+    ffff0000-ffff0fff r-x         0      1000  [vectors]
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service
+pid: 5800, tid: 5800, name: provider@4.0-se  >>> /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service <<<
+uid: 1047
+    r0  00000005  r1  c0306201  r2  ff89d5b8  r3  ff89d4fc
+    r4  e8699138  r5  c0306201  r6  ff89d5b8  r7  00000036
+    r8  e5dc2268  r9  e5dc2224  r10 e8699138  r11 ff89d5b8
+    ip  00000100  sp  ff89d4e8  lr  e8646f4b  pc  e867940c
+
+backtrace:
+      #00 pc 0007140c  /apex/com.android.runtime/lib/bionic/libc.so (__ioctl+8) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #01 pc 0003ef47  /apex/com.android.runtime/lib/bionic/libc.so (ioctl+26) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #02 pc 0004b865  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+144) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #03 pc 0004b735  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+56) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #04 pc 00002cdb  /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service (main+174) (BuildId: 2fd56e77b47f5ad71144f52dcb1912e5)
+      #05 pc 000320ed  /apex/com.android.runtime/lib/bionic/libc.so (__libc_init+56) (BuildId: b764ffbd25edffd197813357100d2d70)
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service
+pid: 5800, tid: 5870, name: provider@4.0-se  >>> /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service <<<
+uid: 1047
+    r0  e6d7c138  r1  e6d7c138  r2  e2329b00  r3  ee6b2800
+    r4  e6d7c138  r5  00000000  r6  e8699138  r7  000000a2
+    r8  00000001  r9  e830a0ec  r10 e6d7c168  r11 b2d05e00
+    ip  00000000  sp  e6d7c138  lr  e85f48df  pc  e8679c6c
+
+backtrace:
+      #00 pc 00071c6c  /apex/com.android.runtime/lib/bionic/libc.so (nanosleep+8) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #01 pc 0006e8db  /apex/com.android.vndk.v31/lib/libc++.so (std::__1::this_thread::sleep_for(std::__1::chrono::duration<long long, std::__1::ratio<1ll, 1000000000ll> > const&)+110) (BuildId: 9269734603b2809fe2849fcd2abf689c)
+      #02 pc 000afe43  /vendor/lib/unihal_main@2.1.so (unihal::GlobalMonitor::MonitoringTask()+118) (BuildId: 3eede47bf9992991a513870ec0e5432f)
+      #03 pc 0011d25d  /vendor/lib/unihal_main@2.1.so (std::__1::__async_assoc_state<void, std::__1::__async_func<void (unihal::AsyncTask::*)(), unihal::AsyncTask*> >::__execute()+36) (BuildId: 3eede47bf9992991a513870ec0e5432f)
+      #04 pc 0011d2e9  /vendor/lib/unihal_main@2.1.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, void (std::__1::__async_assoc_state<void, std::__1::__async_func<void (unihal::AsyncTask::*)(), unihal::AsyncTask*> >::*)(), std::__1::__async_assoc_state<void, std::__1::__async_func<void (unihal::AsyncTask::*)(), unihal::AsyncTask*> >*> >(void*)+56) (BuildId: 3eede47bf9992991a513870ec0e5432f)
+      #05 pc 00080ad7  /apex/com.android.runtime/lib/bionic/libc.so (__pthread_start(void*)+40) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #06 pc 00039a95  /apex/com.android.runtime/lib/bionic/libc.so (__start_thread+30) (BuildId: b764ffbd25edffd197813357100d2d70)
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service
+pid: 5800, tid: 5876, name: HwBinder:5800_1  >>> /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service <<<
+uid: 1047
+    r0  00000005  r1  c0306201  r2  e38bc098  r3  e38bbfdc
+    r4  e8699138  r5  c0306201  r6  e38bc098  r7  00000036
+    r8  e5dc2ec8  r9  e5dc2e84  r10 e8699138  r11 e38bc098
+    ip  00000100  sp  e38bbfc8  lr  e8646f4b  pc  e867940c
+
+backtrace:
+      #00 pc 0007140c  /apex/com.android.runtime/lib/bionic/libc.so (__ioctl+8) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #01 pc 0003ef47  /apex/com.android.runtime/lib/bionic/libc.so (ioctl+26) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #02 pc 0004b865  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+144) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #03 pc 0004b735  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+56) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #04 pc 0004b6f5  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::PoolThread::threadLoop()+12) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #05 pc 0000d317  /apex/com.android.vndk.v31/lib/libutils.so (android::Thread::_threadLoop(void*)+166) (BuildId: 2e879a286399f21136730f00294c4f6a)
+      #06 pc 0000ce57  /apex/com.android.vndk.v31/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+254) (BuildId: 2e879a286399f21136730f00294c4f6a)
+      #07 pc 00080ad7  /apex/com.android.runtime/lib/bionic/libc.so (__pthread_start(void*)+40) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #08 pc 00039a95  /apex/com.android.runtime/lib/bionic/libc.so (__start_thread+30) (BuildId: b764ffbd25edffd197813357100d2d70)
+--- --- --- --- --- --- --- --- --- --- --- --- --- --- --- ---
+Cmdline: /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service
+pid: 5800, tid: 7777, name: HwBinder:5800_3  >>> /vendor/bin/hw/vendor.samsung.hardware.camera.provider@4.0-service <<<
+uid: 1047
+    r0  00000005  r1  c0306201  r2  e293c098  r3  e293bfdc
+    r4  e8699138  r5  c0306201  r6  e293c098  r7  00000036
+    r8  e5dc5628  r9  e5dc55e4  r10 e8699138  r11 e293c098
+    ip  00000100  sp  e293bfc8  lr  e8646f4b  pc  e867940c
+
+backtrace:
+      #00 pc 0007140c  /apex/com.android.runtime/lib/bionic/libc.so (__ioctl+8) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #01 pc 0003ef47  /apex/com.android.runtime/lib/bionic/libc.so (ioctl+26) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #02 pc 0004b865  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+144) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #03 pc 0004b735  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::IPCThreadState::joinThreadPool(bool)+56) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #04 pc 0004b6f5  /apex/com.android.vndk.v31/lib/libhidlbase.so (android::hardware::PoolThread::threadLoop()+12) (BuildId: 9d7e27d9f800c5e887c51fa7b01162d5)
+      #05 pc 0000d317  /apex/com.android.vndk.v31/lib/libutils.so (android::Thread::_threadLoop(void*)+166) (BuildId: 2e879a286399f21136730f00294c4f6a)
+      #06 pc 0000ce57  /apex/com.android.vndk.v31/lib/libutils.so (thread_data_t::trampoline(thread_data_t const*)+254) (BuildId: 2e879a286399f21136730f00294c4f6a)
+      #07 pc 00080ad7  /apex/com.android.runtime/lib/bionic/libc.so (__pthread_start(void*)+40) (BuildId: b764ffbd25edffd197813357100d2d70)
+      #08 pc 00039a95  /apex/com.android.runtime/lib/bionic/libc.so (__start_thread+30) (BuildId: b764ffbd25edffd197813357100d2d70)
+
+open files:
+    fd 0: /dev/null (unowned)
+    fd 1: /dev/null (unowned)
+    fd 2: /dev/null (unowned)
+    fd 3: socket:[1492410] (unowned)
+    fd 4: /dev/pmsg0 (unowned)
+    fd 5: /dev/hwbinder (unowned)
+    fd 6: /sys/kernel/tracing/trace_marker (unowned)
+    fd 9: /dev/ion (unowned)
+    fd 10: /dev/ashmemc52ca769-61ec-4506-9d1d-464cbf2644db (unowned)
+    fd 11: /dev/ashmemc52ca769-61ec-4506-9d1d-464cbf2644db (unowned)
+    fd 12: /dev/video12 (unowned)
+    fd 13: /dev/video12 (unowned)
+    fd 14: /dev/ion (unowned)
+    fd 15: /dev/video50 (unowned)
+    fd 17: anon_inode:5800 (unowned)

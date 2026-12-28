@@ -1,0 +1,5 @@
+subject=C=KR, ST=South Korea, L=Suwon City, O=Samsung Corporation, OU=DMC, CN=Samsung Cert, emailAddress=android.os@samsung.com
+issuer=C=KR, ST=South Korea, L=Suwon City, O=Samsung Corporation, OU=DMC, CN=Samsung Cert, emailAddress=android.os@samsung.com
+notBefore=Jun 22 12:25:12 2011 GMT
+notAfter=Nov  7 12:25:12 2038 GMT
+sha256 Fingerprint=34:DF:0E:7A:9F:1C:F1:89:2E:45:C0:56:B4:97:3C:D8:1C:CF:14:8A:40:50:D1:1A:EA:4A:C5:A6:5F:90:0A:42

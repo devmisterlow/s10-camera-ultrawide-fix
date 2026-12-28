@@ -1,0 +1,42 @@
+@startuml camera-crash-sequence
+title Sequência Real do Crash (Cadeia Causal em 3 Camadas)
+
+actor Usuario
+participant "Camera /\nCamDeviceImpl" as App
+participant "CameraErrorEventHandler" as ERR
+participant "CameraService" as CS
+participant "ExynosCamera /\nMCPipe (libexynoscamera3.so)" as HAL
+participant "Kernel\n(fimc-is / hsi2c)" as KRN
+
+Usuario -> App : Abre câmera traseira padrão (ID 20)
+App -> CS : openCamera("20")
+CS -> HAL : initialize physical sensors (0, 52, 50)
+
+group Camada 1 — Causa Raiz Primária (Hardware / Barramento I2C)
+  HAL -> KRN : exynos_v4l2_s_input(pos 0, SAK2L4)
+  KRN -> KRN : 10860000.hsi2c: tx timeout\nSDA=LOW, SCL=LOW (GPIO recovery falha)
+  KRN --> HAL : sensor_cis_check_rev ret -121\nfimc_is_sensor_s_input(0,0):-11 (I2CR_SEN++)
+  HAL -> KRN : exynos_v4l2_s_input(pos 2, S5K3M3)
+  KRN -> KRN : CIS responde Rev. 0xA301 (108D0000.hsi2c)
+  KRN -> KRN : 10890000.hsi2c (AK737x): tx timeout\nSDA=LOW, SCL=LOW
+  KRN --> HAL : v4l2_actuator_call(init) -121 (I2CR3_AF++)
+end
+
+group Camada 3 — Efeito na Aplicação (SamsungCamera.apk)
+  HAL --> CS : m_createSensorNode() / m_previewFrameFactory->create() fail
+  CS --> App : onError(4) [ERROR_CAMERA_DEVICE]
+  App -> ERR : onError(-5)
+  ERR --> Usuario : Diálogo "Aviso / Erro na câmera." (FINISH_ON_ERROR)\nam_crash: Erro na câmera.(-5)
+end
+
+group Camada 2 — Bug Secundário no HAL (SIGSEGV ao fechar)
+  App -> CS : close()
+  CS -> HAL : HAL3_camera_device_close() -> ~ExynosCamera()
+  HAL -> HAL : ~ExynosCameraFrameFactoryPreviewDual()\n-> ExynosCameraFrameFactoryBase::destroy()
+  HAL -> HAL : ExynosCameraMCPipe::destroy() (+66, 0xd298f)
+  HAL -> HAL : ExynosCameraMCPipe::isThreadRunning() (+10, 0xd4b3f)\nr0 = *(this + 0x25a0) [NULL] -> BLX Thread::isRunning()
+  HAL -> HAL : pthread_mutex_lock(0x0 + 0xc)
+  HAL --> CS : SIGSEGV (SEGV_MAPERR, fault addr 0xc)\nprovider@4.0-service morre (tombstone_03/06/07/08/22/24)
+end
+
+@enduml

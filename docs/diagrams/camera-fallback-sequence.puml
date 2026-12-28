@@ -1,0 +1,36 @@
+@startuml camera-fallback-sequence
+title Fluxo Proposto pelo Patch PoC Smali (Branch fix/camera-crash b03dfc8 — NÃO IMPLANTADO)
+
+note over Usuario, CS #FFEEAA
+  PoC ESTÁTICA NÃO MERGEADA EM main E NÃO VALIDADA EM RUNTIME.
+  Bloqueada por assinatura testkey (NOT SAMSUNG) e efeitos colaterais em MULTI_RECORDING (33).
+end note
+
+actor Usuario
+participant "Camera\n(APK PoC testkey)" as App
+participant "ShootingModeMap\n(v2: 0x14 -> 0x65)" as SMM
+participant "CameraId /\nDeviceFeature$1" as CID
+participant "CameraService" as CS
+participant "provider@4.0-service" as HAL
+
+Usuario -> App : Abre modo PHOTO (0), VIDEO (1), NIGHT (18) ou MULTI_RECORDING (33)
+App -> SMM : initializeBackCameraIdListMap()
+SMM -> SMM : const/16 v2, 0x65 (101)\n[era 0x14 (20)]
+SMM -> CID : getDeviceId(101) -> BACK_WIDE_CAMERA_ID
+CID --> App : retorna ID oculto "50" (S5K3P9 UW)
+
+alt Se assinatura for Samsung (privilegiada)
+  App -> CS : openCamera("50")
+  CS -> HAL : isHiddenCameraAvailable == true
+  note right of App #FFCCCC
+    Risco ALTO em MULTI_RECORDING (33):
+    espera câmera lógica multi-sensor ['0','52','50'].
+    12+ outros modos (PRO, PANORAMA, LIVE_FOCUS, etc.)
+    continuam apontando para 0 / 23 / 202 (quebrados).
+  end note
+else Com assinatura testkey (93b82739...)
+  App -> CS : openCamera("50")
+  CS --> App : Risco de bloqueio:\nisHiddenCameraAvailable == false\n(e INSTALL_FAILED_UPDATE_INCOMPATIBLE via adb install -r)
+end
+
+@enduml

@@ -1,0 +1,3 @@
+875b68d35751ba038fab6aa8d3e2cb2aecd7a9490b1b1c6480d1f0452943d25b  patches/resources/camera-feature.ultrawide.xml
+cf2083361c79853c33b195a7bf5381b8702b14330c43add8c89fb2f8e0f98129  analysis/findings/camera-feature.xml
+2d2928d72c285dec115ccd759b2ac3380b54e1054500aa6cf8df8f1cf92c26e2  build/camera_ultrawide_fix-v1.1.0.zip

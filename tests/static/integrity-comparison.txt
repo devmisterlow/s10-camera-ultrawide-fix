@@ -1,0 +1,7 @@
+Original SHA-256: 3a9578167e0f4a2b47301ea6171a57a166246f48f3839c46eecb732d011b937d  (entries=3336)
+Patched  SHA-256: 21cfab0165e470236f26ed9d05998762701e404e118382ad38e6337bdf26cfdf  (entries=3336)
+Native lib count: orig=21 patched=21 identical=True
+DEX files:
+  classes.dex: CHANGED (orig=5b9bbb83de8ed416 patched=43b92e6b408ab594)
+  classes2.dex: CHANGED (orig=b6794771e9bfcc27 patched=eeddc5c499db5b73)
+  classes3.dex: CHANGED (orig=140da03430c9bc8a patched=35b63ce528956257)

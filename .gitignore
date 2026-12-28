@@ -1,0 +1,46 @@
+# Immutable original binary & raw signature blob (tracked via original/hashes/ and cert-info.txt)
+original/apk/
+original/signatures/CERT.RSA
+
+# Large raw decompilation output & working binaries (tracked via hashes/patches)
+analysis/apktool/
+analysis/jadx/
+analysis/native-libraries/*.so
+build/*.apk
+build/*.idsig
+build/*.unsigned*
+build/*.aligned*
+
+# Raw verbose logcat / dumpsys / screenshot dumps (may contain unrelated app/device identifiers)
+logs/logcat-existing-pre.log
+logs/camera-crash-repro-1.log
+logs/camera-dismiss-dialog.log
+logs/camera-front-test.log
+logs/camera-switch-front.log
+logs/camera-front-assistant.log
+logs/device-getprop.txt
+logs/pm-list-packages.txt
+logs/activity-camera-pre.txt
+logs/dumpsys-package-camera.txt
+logs/dumpsys-media-camera.txt
+logs/meminfo-pre.txt
+tests/runtime/front-lifecycle-stability.log
+tests/camera/*.dex
+tests/camera/rear-i2c-20261224/
+
+# Never commit keys, keystores, private certs, or credentials
+*.jks
+*.keystore
+*.pk8
+*.pem
+*.key
+*.p12
+
+# Temporary/scratch files
+*.tmp
+*.bak
+__pycache__/
+tests/reports/exif/*.hdr
+
+# Flashable Magisk module builds (tracked via build/SHA256SUMS.txt)
+build/*.zip

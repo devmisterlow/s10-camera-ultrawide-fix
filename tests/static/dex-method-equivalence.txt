@@ -1,0 +1,14 @@
+Normalized method-by-method bytecode comparison (dexdump -d, stripping file offsets and pool indices)
+Original: SamsungCamera.apk (SHA-256: 3a9578167e0f4a2b47301ea6171a57a166246f48f3839c46eecb732d011b937d)
+Patched:  SamsungCamera-patched-testkey.apk (SHA-256: 21cfab0165e470236f26ed9d05998762701e404e118382ad38e6337bdf26cfdf)
+
+classes.dex:  methods=50565/50565 only_orig=0 only_patched=0 changed=0
+classes2.dex: methods=44875/44875 only_orig=0 only_patched=0 changed=1
+  CHANGED: com.sec.android.app.camera.util.ShootingModeMap.initializeBackCameraIdListMap:()V
+    orig:    000b: const/16 v2, #int 20 // #14
+    patched: 000b: const/16 v2, #int 101 // #65
+classes3.dex: methods=1673/1673 only_orig=0 only_patched=0 changed=0
+
+Total methods compared: 97113
+TOTAL_METHODS_DIFF=1
+ZIPALIGN=OK (zipalign -c 4)

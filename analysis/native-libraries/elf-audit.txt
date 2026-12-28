@@ -1,0 +1,63 @@
+--- libarcore_sdk_c.so ---
+
+[libandroid.so] [liblog.so] [libc.so] [libm.so] [libdl.so] 
+--- libarcore_sdk_jni.so ---
+
+[libarcore_sdk_c.so] [libandroid.so] [liblog.so] [libc.so] [libm.so] [libdl.so] 
+--- libatomjpeg_panorama_enc.quram.so ---
+
+[liblog.so] [libc.so] 
+--- libBlinkDetection.so ---
+
+[libc++_shared.so] [liblog.so] [libc.so] [libm.so] [libdl.so] 
+--- libcamera_effect_processor_jni.so ---
+
+[liblog.so] [libandroid.so] [libjnigraphics.so] [libEGL.so] [libGLESv3.so] [libdl.so] [libc.so] [libm.so] 
+--- libc++_shared.so ---
+
+[libc.so] [libdl.so] 
+--- libDiagMonKey.so ---
+
+[liblog.so] [libm.so] [libdl.so] [libc.so] 
+--- libdirectbuffer-jni.so ---
+
+[libc++_shared.so] [libm.so] [liblog.so] [libdl.so] [libandroid.so] [libc.so] 
+--- libEventFinderResultConverter.camera.samsung.so ---
+
+[liblog.so] [libjnigraphics.so] [libc.so] [libm.so] [libdl.so] 
+--- libhandgesture.arcsoft.so ---
+
+[libmpbase.so] [liblog.so] [libc.so] [libm.so] [libdl.so] 
+--- libimageutils-jni.so ---
+
+[libc++_shared.so] [libm.so] [liblog.so] [libdl.so] [libandroid.so] [libc.so] 
+--- libimagexmpinjector.so ---
+
+[libc++_shared.so] [liblog.so] [libandroid.so] [libc.so] [libm.so] [libdl.so] 
+--- libmpbase.so ---
+
+[libc.so] 
+--- libnativeutils-jni.so ---
+
+[libc++_shared.so] [libm.so] [liblog.so] [libdl.so] [libandroid.so] [libc.so] 
+--- libnode-jni.so ---
+
+[libQREngine.camera.samsung.so] [libSaitRelightingInterface2.so] [libimagexmpinjector.so] [libBlinkDetection.so] [libc++_shared.so] [libm.so] [liblog.so] [libdl.so] [libandroid.so] [libc.so] 
+--- libpanorama.arcsoft.so ---
+
+[liblog.so] [libdl.so] [libc.so] [libm.so] 
+--- libPanoramaInterface_arcsoft.so ---
+
+[libpanorama.arcsoft.so] [libatomjpeg_panorama_enc.quram.so] [libm.so] [liblog.so] [libdl.so] [libandroid.so] [libc.so] 
+--- libQREngine.camera.samsung.so ---
+
+[libjnigraphics.so] [libOpenCv.camera.samsung.so] [liblog.so] [libm.so] [libc++_shared.so] [libdl.so] [libc.so] 
+--- librm_rapidmoments_jni_a.so ---
+
+[liblog.so] [libOpenCv.camera.samsung.so] [libc.so] [libm.so] [libdl.so] 
+--- libSaitRelightingInterface2.so ---
+
+[libc++_shared.so] [liblog.so] [libc.so] [libm.so] [libdl.so] 
+--- libSceneDetectorJNI.so ---
+
+[libz.so] [liblog.so] [libc.so] [libm.so] [libdl.so] 

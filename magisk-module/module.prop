@@ -1,0 +1,6 @@
+id=camera_ultrawide_fix
+name=S10 Camera Ultrawide Fallback
+version=v1.1.0
+versionCode=110
+author=android-camera-forensics
+description=Redireciona modos traseiros do Samsung Camera para a lente ultra-wide saudavel (ID 50) no SM-G973F (One UI 4.1) e desativa modos de video 60fps/Super Steady incompativeis com o sensor S5K3P9.

@@ -1,0 +1,71 @@
+@startuml component-architecture
+title Arquitetura Real da Pilha de Câmera — Samsung Galaxy S10 (SM-G973F / Android 12)
+
+skinparam componentStyle rectangle
+skinparam packageStyle folder
+
+package "App Layer (com.sec.android.app.camera v12.0.01.85)" {
+  [Camera / AssistantActionActivity] as UI
+  [ShootingModeMap] as SMM
+  [CameraId] as CID
+  [DeviceFeature$1] as DF
+  [CameraErrorEventHandler] as ERR
+  [CamDeviceImpl (core2)] as CDI
+  [/system/cameradata/camera-feature.xml] as CFXML
+  [/system/etc/floating_feature.xml] as FFXML
+}
+
+package "Android Framework (SDK 31 / One UI 4.1)" {
+  [CameraManager / Camera2] as CM
+  [CameraService] as CS
+}
+
+package "Vendor HAL (/vendor/bin/hw & /vendor/lib)" {
+  [provider@4.0-service] as PROV
+  [unihal_main@2.1.so] as UNI
+  [camera.exynos9820.so] as EXHAL
+  [libexynoscamera3.so\n(ExynosCameraMCPipe)] as LIBEX
+}
+
+package "Kernel Linux 4.14.113 (Cruel Kernel)" {
+  [fimc-is / V4L2] as FIMC
+  [exynos5-hsi2c] as HSI2C
+}
+
+package "Barramentos I2C e Hardware Traseiro/Frontal" {
+  [10860000.hsi2c (i2c-0)\nSAK2L4 Rear Main Wide (ID 0)\nFALHA: SDA/SCL LOW (-121)] as BUS0 #FFCCCC
+  [108D0000.hsi2c\nS5K3M3 Tele CIS (ID 52)\nOK: Rev. 0xA301] as BUSD #CCFFCC
+  [10890000.hsi2c (i2c-3)\nAK737x Atuadores (pos 2 / 3-000f)\nFALHA: SDA/SCL LOW (-121)] as BUS3 #FFCCCC
+  [10870000.hsi2c\nS5K3P9 Ultra-Wide (ID 2 / oculto 50)\nOK: foco fixo] as BUS2 #CCFFCC
+  [10880000 + 108F0000.hsi2c\nS5K3J1 Frontal (ID 1 / crop 3)\nOK] as BUSF #CCFFCC
+}
+
+UI --> SMM : seleciona modo
+UI --> ERR : registra callback
+SMM --> CID : resolve deviceId (20, 101, ...)
+CID --> DF : consulta IntegerTag
+DF --> CFXML : BACK_WIDE_CAMERA_ID=50\nSUPPORT_SEAMLESS_ZOOM=true
+DF --> FFXML : CAMID_WIDE=0, CAMID_UW=2
+UI --> CDI : abre sessão Camera2
+CDI --> CM : openCamera(cameraId)
+CM --> CS : Binder
+CS --> PROV : HIDL (isHiddenCameraAvailable)
+PROV --> UNI : CloseCamera / OpenCamera
+UNI --> EXHAL : HAL3_camera_device_*
+EXHAL --> LIBEX : ExynosCamera / MCPipe
+LIBEX --> FIMC : ioctl exynos_v4l2_s_input
+FIMC --> HSI2C : xfer / GPIO recovery
+
+HSI2C --> BUS0
+HSI2C --> BUSD
+HSI2C --> BUS3
+HSI2C --> BUS2
+HSI2C --> BUSF
+
+note right of LIBEX
+  Bug secundário (BuildId 9cec088e...):
+  ExynosCameraMCPipe::isThreadRunning() (0xd4b34)
+  não testa NULL em *(this+0x25a0) nem *(this+0x25a4).
+end note
+
+@enduml

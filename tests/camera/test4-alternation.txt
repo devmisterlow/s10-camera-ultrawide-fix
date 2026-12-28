@@ -1,0 +1,48 @@
+[Round 1 Camera ID 1]
+=== TEST CAMERA ID 1 ===
+Facing=0 Focal=3.3 PhysIds=[]
+OPENED OK: 1
+SESSION CONFIGURED OK
+FRAME OK: 640x480 ts=77953233419370
+RESULT id=1 status=OPENED error=0 gotFrame=true
+CLOSED: 1
+[Round 1 Camera ID 2]
+=== TEST CAMERA ID 2 ===
+Facing=1 Focal=1.8 PhysIds=[]
+OPENED OK: 2
+SESSION CONFIGURED OK
+FRAME OK: 640x480 ts=77954484323485
+RESULT id=2 status=OPENED error=0 gotFrame=true
+CLOSED: 2
+[Round 1 Camera ID 3]
+=== TEST CAMERA ID 3 ===
+Facing=0 Focal=3.3 PhysIds=[]
+OPENED OK: 3
+SESSION CONFIGURED OK
+FRAME OK: 640x480 ts=77955780490484
+RESULT id=3 status=OPENED error=0 gotFrame=true
+CLOSED: 3
+[Round 2 Camera ID 1]
+=== TEST CAMERA ID 1 ===
+Facing=0 Focal=3.3 PhysIds=[]
+OPENED OK: 1
+SESSION CONFIGURED OK
+FRAME OK: 640x480 ts=77957077426675
+RESULT id=1 status=OPENED error=0 gotFrame=true
+CLOSED: 1
+[Round 2 Camera ID 2]
+=== TEST CAMERA ID 2 ===
+Facing=1 Focal=1.8 PhysIds=[]
+OPENED OK: 2
+SESSION CONFIGURED OK
+FRAME OK: 640x480 ts=77958394381174
+RESULT id=2 status=OPENED error=0 gotFrame=true
+CLOSED: 2
+[Round 2 Camera ID 3]
+=== TEST CAMERA ID 3 ===
+Facing=0 Focal=3.3 PhysIds=[]
+OPENED OK: 3
+SESSION CONFIGURED OK
+FRAME OK: 640x480 ts=77959775594865
+RESULT id=3 status=OPENED error=0 gotFrame=true
+CLOSED: 3

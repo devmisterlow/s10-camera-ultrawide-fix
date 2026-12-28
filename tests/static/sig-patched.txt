@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Camera Forensics Test Build (NOT SAMSUNG), O=Local QA, C=BR
+Signer #1 certificate SHA-256 digest: 93b8273965e5ce39d3b13eb3f1d8159d01112b4fbcd4178247c27014e058a831
+Signer #1 certificate SHA-1 digest: 54d0d58a82c60c3c304db80fb83cf7337b476044
+Signer #1 certificate MD5 digest: 9825912ac18f05ce9fb6242f6f480b71
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 8b19abd28ed9d51c0613f1e6931af184250b5a93b86bdf6d5c8ca44d0de4ad77
+Signer #1 public key SHA-1 digest: a59a8b6892d77e78da818570ec05bd5ef99f778d
+Signer #1 public key MD5 digest: bed37ef70c70d147fefb0b1a9a25945d

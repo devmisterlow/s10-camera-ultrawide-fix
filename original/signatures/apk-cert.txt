@@ -1,0 +1,4 @@
+Signatário #1:
+
+Certificate #1:
+erro de keytool: java.util.MissingFormatArgumentException: Format specifier '%2$s'

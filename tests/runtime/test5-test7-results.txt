@@ -1,0 +1,65 @@
+=== Cycle 1 START ===
+Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=com.sec.android.app.camera/.executor.AssistantActionActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.sec.android.app.camera/.executor.AssistantActionActivity
+WaitTime: 167
+Complete
+[Capture test photo on Front]
+jpg_count_before=98 jpg_count_after=99
+-rw-rw---- 1 root everybody 1269225 2026-12-24 04:19 /sdcard/DCIM/Camera/20261224_041920.jpg
+-rw-rw---- 1 root everybody 1748492 2026-12-23 22:19 /sdcard/DCIM/Camera/20261223_221913.jpg
+-rw-rw---- 1 root everybody 2222346 2026-12-14 22:31 /sdcard/DCIM/Camera/20261214_223107.jpg
+[Minimize via HOME & resume]
+Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=com.sec.android.app.camera/.executor.AssistantActionActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.sec.android.app.camera/.executor.AssistantActionActivity
+WaitTime: 114
+Complete
+[App switch to Settings & back]
+Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=com.sec.android.app.camera/.executor.AssistantActionActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.sec.android.app.camera/.executor.AssistantActionActivity
+WaitTime: 100
+Complete
+[Screen off/on (lock cycle)]
+cycle=1 camera_pid=24664 provider_pid=23566
+           Java Heap:    15056                          29824
+         Native Heap:    41020                          42124
+           TOTAL PSS:   131760            TOTAL RSS:   282216       TOTAL SWAP PSS:      246
+               Views:      291         ViewRootImpl:        1
+            WebViews:        0
+proc_threads=59
+=== Cycle 1 END ===
+=== Cycle 2 START ===
+Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=com.sec.android.app.camera/.executor.AssistantActionActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.sec.android.app.camera/.executor.AssistantActionActivity
+WaitTime: 275
+Complete
+cycle=2 camera_pid=26245 provider_pid=23566
+           Java Heap:     9840                          24780
+         Native Heap:    87912                          89028
+           TOTAL PSS:   164477            TOTAL RSS:   296432       TOTAL SWAP PSS:      261
+               Views:      291         ViewRootImpl:        1
+            WebViews:        0
+proc_threads=91
+=== Cycle 2 END ===
+=== Cycle 3 START ===
+Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=com.sec.android.app.camera/.executor.AssistantActionActivity (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.sec.android.app.camera/.executor.AssistantActionActivity
+WaitTime: 296
+Complete
+cycle=3 camera_pid=26609 provider_pid=23566
+           Java Heap:     9828                          24768
+         Native Heap:    87680                          88776
+           TOTAL PSS:   166543            TOTAL RSS:   298864       TOTAL SWAP PSS:      258
+               Views:      291         ViewRootImpl:        1
+            WebViews:        0
+proc_threads=91
+=== Cycle 3 END ===

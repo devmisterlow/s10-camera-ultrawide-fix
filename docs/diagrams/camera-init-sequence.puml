@@ -1,0 +1,35 @@
+@startuml camera-init-sequence
+title Sequência de Inicialização — Caminho Traseiro Padrão (ID 20) vs Frontal (ID 1)
+
+actor Usuario
+participant "Camera /\nAssistantActionActivity" as App
+participant "ShootingModeMap" as SMM
+participant "CameraId /\nDeviceFeature$1" as CID
+participant "CameraService" as CS
+participant "provider@4.0-service\n(unihal + libexynoscamera3)" as HAL
+participant "fimc-is /\nexynos5-hsi2c" as KRN
+
+== Caminho A: Abertura padrão traseira (falha) ==
+Usuario -> App : Abre com.sec.android.app.camera/.Camera
+App -> SMM : initializeBackCameraIdListMap()
+SMM -> CID : SUPPORT_SEAMLESS_ZOOM == true -> cameraId 0x14 (20)
+CID --> App : logical ID 20 (agrupa 0, 52, 50)
+App -> CS : openCamera("20")
+CS -> HAL : open lógico 20
+HAL -> KRN : s_input(0, 0) [SAK2L4 / 10860000.hsi2c]
+KRN --> HAL : -121 -> -11 (SDA/SCL LOW)
+HAL -> KRN : s_input(2, 0) [S5K3M3 Rev. 0xA301 / atuador 10890000.hsi2c]
+KRN --> HAL : v4l2_actuator_call(init) -121
+HAL --> CS : falha em m_createSensorNode()
+CS --> App : onError(ERROR_CAMERA_DEVICE = 4)
+
+== Caminho B: Abertura direta frontal (sucesso comprovado) ==
+Usuario -> App : Intent AssistantActionActivity\nUSE_FRONT_CAMERA=true
+App -> CS : openCamera("1")
+CS -> HAL : open S5K3J1 (ID 1)
+HAL -> KRN : init 10880000 + 108F0000.hsi2c
+KRN --> HAL : OK (I2CF_SEN=0, I2CF_AF=0)
+HAL --> CS : Sessão configurada
+CS --> App : Preview ativo (279 ms medidos)
+
+@enduml

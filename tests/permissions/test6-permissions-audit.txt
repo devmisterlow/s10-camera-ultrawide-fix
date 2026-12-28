@@ -1,0 +1,43 @@
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.CAMERA: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ GRANTED_BY_DEFAULT|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+SkippingApks:
+  name : 100Game_PERSONAL_4x4_PF36_2009_2.0.2.apk
+  name : 149_companion-release.apk
+  name : 4.4.4.Agosto(175).apk
+  name : AirtelStub.apk
+  name : AlticeMusic_2.3.apk
+  name : AmazonMDIP-Android-1.0.51.0-42010-release-signed-UK-KnShMu-201806.apk
+  name : AmazonMDIP-AndroidApp-release-signed-3ATITUK-SP-AV-102020.apk
+  name : AmazonShopping-32bit.apk
+  name : ClaroContenedor_Full.apk
+  name : ClaroJuegos_FULL.apk
+--- appops ---
+Uid mode: COARSE_LOCATION: ignore
+FINE_LOCATION: ignore
+CAMERA: foreground
+RECORD_AUDIO: foreground
+LEGACY_STORAGE: ignore
+VIBRATE: allow; time=+141d1h37m8s470ms ago; duration=+109ms
+SYSTEM_ALERT_WINDOW: deny; rejectTime=+15h34m23s780ms ago
+CAMERA: allow; time=+5d22h12m0s901ms ago; duration=+13s73ms
+RECORD_AUDIO: allow; time=+8d23h46m18s15ms ago; duration=+4m16s976ms
+TAKE_AUDIO_FOCUS: allow; time=+8d23h42m10s139ms ago
+AUDIO_MEDIA_VOLUME: allow; time=+8d23h42m4s798ms ago
+START_FOREGROUND: allow; time=+8d23h41m50s990ms ago; duration=+774ms
+READ_MEDIA_AUDIO: allow; time=+9d0h27m33s193ms ago
+WRITE_MEDIA_AUDIO: deny; rejectTime=+9d0h27m31s133ms ago
+READ_MEDIA_VIDEO: allow; time=+8d23h43m47s750ms ago
+WRITE_MEDIA_VIDEO: deny; rejectTime=+8d23h43m47s727ms ago
+READ_MEDIA_IMAGES: allow; time=+8d23h41m50s745ms ago
+WRITE_MEDIA_IMAGES: deny; rejectTime=+8d23h41m50s314ms ago
+MANAGE_EXTERNAL_STORAGE: default; rejectTime=+8d23h41m50s749ms ago
+NO_ISOLATED_STORAGE: deny; rejectTime=+8d23h41m50s748ms ago
+USE_ICC_AUTH_WITH_DEVICE_IDENTIFIER: default; rejectTime=+15h34m23s161ms ago
+BLUETOOTH_CONNECT: allow; time=+81d11h56m40s750ms ago
