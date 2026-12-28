@@ -21,6 +21,7 @@
 [Tutorial de Uso](#-tutorial-de-instala%C3%A7%C3%A3o-e-uso) •
 [Testes e Validação](#-testes-e-valida%C3%A7%C3%A3o) •
 [Compilar do Zero](#-compilar-do-zero-xp--trunk-based-development) •
+[Artigo Forense Completo](docs/artigo-analise-forense-camera-s10.md) •
 [Documentação](#-documenta%C3%A7%C3%A3o-completa)
 
 </div>
@@ -287,6 +288,7 @@ python3 scripts/build-magisk-module.py
 
 ## 📚 Documentação Completa
 
+- **[`docs/artigo-analise-forense-camera-s10.md`](docs/artigo-analise-forense-camera-s10.md)** — artigo técnico completo (passo a passo, logs, scripts, casos de uso e sequência PlantUML)
 - [`docs/magisk-module.md`](docs/magisk-module.md) — guia operacional detalhado do módulo Magisk
 - [`docs/release-v1.1.0.md`](docs/release-v1.1.0.md) — notas oficiais da release `v1.1.0`
 - [`docs/rca-hardware-i2c-20261224.md`](docs/rca-hardware-i2c-20261224.md) — resumo executivo da falha física I2C
@@ -326,7 +328,7 @@ python3 scripts/build-magisk-module.py
 ├── original/                              # Hashes e metadados da assinatura Samsung original
 ├── docs/
 │   ├── images/                            # Banner e diagrama Antes vs. Depois
-│   └── diagrams/                          # 6 diagramas PlantUML (.puml + .svg)
+│   └── diagrams/                          # 9 diagramas PlantUML (.puml + .svg)
 ├── build/SHA256SUMS.txt                   # Hashes oficiais dos artefatos
 ├── CHANGELOG.md
 └── LICENSE                                # MIT

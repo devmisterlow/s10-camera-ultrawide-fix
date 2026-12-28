@@ -1,0 +1,69 @@
+@startuml forensics-end-to-end-sequence
+skinparam shadowing false
+skinparam backgroundColor #0d1117
+skinparam defaultFontColor #e6edf3
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #58a6ff
+skinparam SequenceLifeLineBorderColor #30363d
+skinparam SequenceLifeLineBackgroundColor #161b22
+skinparam SequenceParticipantBorderColor #58a6ff
+skinparam SequenceParticipantBackgroundColor #161b22
+skinparam SequenceParticipantFontColor #e6edf3
+skinparam SequenceGroupBorderColor #30363d
+skinparam SequenceGroupBackgroundColor #111827
+skinparam SequenceGroupHeaderFontColor #7ee787
+skinparam NoteBackgroundColor #1f2937
+skinparam NoteBorderColor #30363d
+skinparam NoteFontColor #e6edf3
+
+title Sequência Completa — Do Erro Inicial ao Resultado Esperado (SM-G973F)
+
+actor "Usuário / Engenheiro" as U
+participant "SamsungCamera.apk\n(original)" as APP
+participant "CameraService /\nHAL3 (Exynos)" as HAL
+participant "Kernel (exynos5-hsi2c\n+ fimc-is)" as KRN
+participant "Magisk\n(Magic Mount)" as MAG
+
+== Fase 1: Sintoma e Diagnóstico Inicial ==
+U -> APP : Abre app normalmente (FOTO)
+APP -> HAL : openCamera("20") [0 + 52 + 50]
+HAL -> KRN : exynos_v4l2_s_input(0) / AF(2)
+KRN --x HAL : SDA/SCL LOW, tx timeout (-121 / -38)
+HAL -> HAL : teardown() → isThreadRunning()+10\nSIGSEGV (fault addr 0xc, tombstone_31)
+HAL --x APP : ERROR_CAMERA_DEVICE (4) → -5
+APP --x U : Diálogo "Erro na câmera." e fecha
+
+== Fase 2: Isolamento Forense e Descoberta ==
+U -> KRN : dmesg / hwparam / interrupts
+KRN --> U : 10860000 & 10890000 presos em LOW\nrear2_hwparam=0, front_hwparam=0
+U -> APP : Inspeciona ShootingModeMap & CameraId.smali
+APP --> U : getDeviceId(0) lê BACK_NORMAL_CAMERA_ID!
+
+== Fase 3: v1.0.0 — Crash no Seletor de Zoom ==
+U -> MAG : Monta camera-feature.xml\n(BACK_NORMAL=50, BACK_WIDE=50)
+APP -> HAL : openCamera(50) → frames OK (fcount 3..5)
+APP -> APP : ZoomLensListAdapter.isSelectedChild()\nIllegalArgumentException (lower > upper)
+note right of APP : Corrigido com BACK_WIDE_CAMERA_ID=-1\ne dual-portrait/wide-pro=false
+
+== Fase 4: v1.0.0 → v1.1.0 — Crash em Vídeo 60fps ==
+U -> APP : Modo VÍDEO (shared_prefs=83, 4K60)
+APP -> HAL : configureStreams 3840x2160 @ 60fps
+HAL -> KRN : VIDIOC_S_FMT(FLITE, W:32, H:64)
+KRN --x HAL : EINVAL (-22) → initPipes ret -38
+HAL -> HAL : WatchDog → flush() → SIGABRT\nASSERT(m_transitState) (tombstone_03..07)
+note right of U : Fix v1.1.0: desativar *_60FPS, super-vdis,\nseamless-zoom, hdr10 + sanitizar prefs 60→30fps
+
+== Fase 5: Resultado Esperado Validado (v1.1.0) ==
+U -> MAG : Instala camera_ultrawide_fix-v1.1.0.zip\n(customize.sh: 83/42/122/125 → 13)
+MAG -> APP : Magic Mount /system/cameradata/camera-feature.xml\n(SHA-256 875b68d3..., u:object_r:system_file:s0)
+U -> APP : Abre FOTO
+APP -> HAL : openCamera(50) → S5K3P9
+HAL -> KRN : STREAMON OK
+KRN --> U : Foto salva 4032x3024 (1.80 mm, f/2.2)
+U -> APP : Alterna para Frontal (ID 1)
+APP -> HAL : openCamera(1) → S5K3J1
+HAL --> U : Foto salva 2944x2208 (3.30 mm, f/1.9)
+U -> APP : Volta à Traseira (ID 50) + Grava VÍDEO
+APP -> HAL : 3840x2160@30 / 1920x1080@30 / 720p@30
+HAL --> U : MP4 gravado sem erros (provider estável)
+@enduml

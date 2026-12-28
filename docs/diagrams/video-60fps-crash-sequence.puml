@@ -1,0 +1,44 @@
+@startuml video-60fps-crash-sequence
+skinparam shadowing false
+skinparam backgroundColor #0d1117
+skinparam defaultFontColor #e6edf3
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #58a6ff
+skinparam SequenceLifeLineBorderColor #30363d
+skinparam SequenceLifeLineBackgroundColor #161b22
+skinparam SequenceParticipantBorderColor #58a6ff
+skinparam SequenceParticipantBackgroundColor #161b22
+skinparam SequenceParticipantFontColor #e6edf3
+skinparam SequenceGroupBorderColor #30363d
+skinparam SequenceGroupBackgroundColor #111827
+skinparam SequenceGroupHeaderFontColor #ff7b72
+
+title Diagnóstico da Falha de Vídeo 60fps na Ultra-wide (ID 50 / S5K3P9)
+
+participant "SamsungCamera\n(DimController / UI)" as APP
+participant "MediaRecorder /\nVicomVendorConfig" as MR
+participant "ExynosCamera\n(CAM 4 / ID 50)" as HAL
+participant "Kernel V4L2\n(FLITE / fimc-is)" as V4L2
+
+group Antes (v1.0.0 — 4K60 / 1080p60 ativos ou em shared_prefs)
+  APP -> APP : restoreDim() carrega codigo 83 (4K60)\nou 42 (1080p60) do shared_prefs
+  APP -> MR : setVideoSize(3840, 2160) + fps(60)
+  MR --> APP : Warning: Vicom nao suporta 3840x2160@60\n(OMX prepara mesmo assim)
+  APP -> HAL : uni_configure_streams(RECORD 3840x2160, fps=60)
+  HAL -> HAL : Busca modo de sensor 60fps para S5K3P9\n(inexistente → fallback invalido W:32, H:64)
+  HAL -> V4L2 : VIDIOC_S_FMT(fd:16, W:32, H:64)
+  V4L2 --x HAL : -1 (EINVAL 22) → initPipes ret -38
+  HAL -> HAL : FrameProcessorBase timeout (-110)\nWatchDog → flush()
+  HAL --x HAL : SIGABRT: ASSERT(m_transitState)\ncurState 3 newState 5 (tombstone_03..07)
+end
+
+group Depois (v1.1.0 — rear *_60FPS=false + customize.sh)
+  APP -> APP : Menu exibe apenas UHD_30, FHD_30, HD_30\n(prefs 83/42/122/125 sanitizadas → 13)
+  APP -> MR : setVideoSize(1920, 1080) + fps(30)
+  MR --> APP : prepare() OK
+  APP -> HAL : configureStreams(1920x1080, fps=30)
+  HAL -> V4L2 : VIDIOC_S_FMT(modo valido 30fps)
+  V4L2 --> HAL : OK (Bns/Bcrop/Bds 4608x2592)
+  HAL --> APP : onInfo 901(0 → 3007 ms) → MP4 salvo OK
+end
+@enduml

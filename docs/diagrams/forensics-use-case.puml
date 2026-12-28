@@ -1,0 +1,61 @@
+@startuml forensics-use-case
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #0d1117
+skinparam defaultFontColor #e6edf3
+skinparam defaultFontName SansSerif
+skinparam ArrowColor #58a6ff
+skinparam ActorBorderColor #58a6ff
+skinparam ActorBackgroundColor #161b22
+skinparam ActorFontColor #e6edf3
+skinparam RectangleBorderColor #30363d
+skinparam RectangleBackgroundColor #111827
+skinparam RectangleFontColor #58a6ff
+skinparam UsecaseBorderColor #3fb950
+skinparam UsecaseBackgroundColor #161b22
+skinparam UsecaseFontColor #e6edf3
+
+title Casos de Uso — Diagnóstico Forense e Solução Magisk (SM-G973F)
+
+actor "Usuário Final" as USER
+actor "Engenheiro Forense\n(Root / ADB)" as ENG
+actor "CameraService /\nHAL3 / Kernel" as SYS
+actor "Magisk\n(Magic Mount)" as MAG
+
+rectangle "Investigação e Solução — S10 Camera Ultrawide Fallback" {
+  usecase "UC01: Reproduzir erro\n\"Erro na câmera.\"" as UC01
+  usecase "UC02: Coletar evidências\n(dmesg, logcat, hwparam, tombstones)" as UC02
+  usecase "UC03: Auditar APK/DEX/HAL\n(Smali, readelf, CameraId)" as UC03
+  usecase "UC04: Isolar sensores\n(ID 0 vs 52 vs 50/2 vs 1/3)" as UC04
+  usecase "UC05: Gerar módulo Magisk v1.1.0\n+ testes unitários (XP)" as UC05
+  usecase "UC06: Instalar módulo ZIP\ne sanitizar prefs 60fps" as UC06
+  usecase "UC07: Montar camera-feature.xml\nem boot (sem tocar /system)" as UC07
+  usecase "UC08: Abrir app original e\nfotografar (ID 50 / ID 1)" as UC08
+  usecase "UC09: Alternar traseira ↔ frontal\nsem crash" as UC09
+  usecase "UC10: Gravar vídeo 4K/FHD/HD\n@ 30fps (traseira e frontal)" as UC10
+  usecase "UC11: Desativar / reverter módulo\nou validar reparo físico" as UC11
+}
+
+USER --> UC01
+USER --> UC06
+USER --> UC08
+USER --> UC09
+USER --> UC10
+USER --> UC11
+
+ENG --> UC01
+ENG --> UC02
+ENG --> UC03
+ENG --> UC04
+ENG --> UC05
+ENG --> UC06
+ENG --> UC11
+
+UC02 ..> SYS : consulta
+UC04 ..> SYS : CamDiag / API2
+UC06 ..> MAG : magisk --install-module
+MAG --> UC07
+UC07 ..> UC08 : redireciona ID 0 → 50
+UC07 ..> UC10 : bloqueia 60fps / super-vdis
+UC08 ..> UC09 : valida alternância
+@enduml
